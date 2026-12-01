@@ -1,0 +1,1032 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Academia de Cumplimiento | Cumplimiento & Consultoría S.A.S.</title>
+<meta name="description" content="Cursos gratuitos con evaluación y certificado sobre SARLAFT, SAGRILAFT, Régimen de Medidas Mínimas, PTEE y prevención de LA/FT/FPADM. Cumplimiento & Consultoría S.A.S.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<style>
+/*
+  VOICE: sobrio, confiable, de firma consultora; claro para no expertos.
+  IDEA: un campus de cumplimiento: expediente / sello de aprobación.
+  PICTURE: escudo con sello y check como emblema; certificado con sello.
+  COLOUR and TYPE: navy de la marca #08172d, azul #1E4FD8, menta #22C59A de acento; Manrope + Instrument Serif itálica.
+  LAYOUT: portada con promesa + emblema, catálogo de cursos, aula con módulos laterales, evaluación en una columna.
+*/
+:root{
+  --navy:#08172d; --navy2:#0f2747; --blue:#1E4FD8; --blue2:#3B6BF0; --mint:#22C59A; --mint2:#E6F8F2;
+  --ink:#0E1A2B; --muted:#5A6A82; --line:#E2E8F2; --bg:#F6F8FC; --white:#fff; --danger:#D64545; --warn:#F2B544;
+  --r:18px; --shadow:0 18px 50px rgba(8,23,45,.12);
+}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;font:16px/1.6 Manrope,system-ui,sans-serif;color:var(--ink);background:var(--bg);overflow-x:clip}
+a{color:var(--blue)}
+h1,h2,h3{line-height:1.1;margin:0;text-wrap:balance}
+em.s{font-family:"Instrument Serif",serif;font-style:italic;font-weight:400;letter-spacing:.2px}
+button{font:inherit;cursor:pointer}
+.wrap{max-width:1200px;margin:0 auto;padding:0 max(4vw,16px)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:12px 22px;border-radius:12px;border:0;font-weight:700;font-size:15px;text-decoration:none;transition:transform .15s,box-shadow .2s,background .2s}
+.btn:hover{transform:translateY(-2px)}
+.btn:focus-visible,input:focus-visible,.opt:focus-within{outline:3px solid var(--mint);outline-offset:2px}
+.btn-primary{background:var(--blue);color:#fff;box-shadow:0 10px 24px rgba(30,79,216,.3)}
+.btn-primary:hover{background:var(--blue2)}
+.btn-mint{background:var(--mint);color:var(--navy)}
+.btn-ghost{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
+.btn-light{background:#fff;color:var(--navy)}
+.btn-outline-light{background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,.4)}
+.btn[disabled]{opacity:.5;cursor:not-allowed;transform:none}
+svg.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+
+/* Header */
+header.top{position:sticky;top:0;z-index:40;background:rgba(8,23,45,.97);backdrop-filter:blur(8px);color:#fff}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:70px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:12px;color:#fff;text-decoration:none}
+.brand-mark{width:42px;height:42px;border-radius:12px;background:linear-gradient(135deg,var(--blue),var(--mint));display:grid;place-items:center}
+.brand b{display:block;font-size:16px;letter-spacing:.2px}
+.brand small{display:block;font-size:12px;color:#9FB2D3}
+.nav-r{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.nav-r a.lnk{color:#C9D6EE;text-decoration:none;font-weight:600;font-size:15px;padding:8px 10px;border-radius:8px}
+.nav-r a.lnk:hover{color:#fff;background:rgba(255,255,255,.08)}
+.user-chip{display:flex;align-items:center;gap:8px;background:rgba(255,255,255,.08);padding:6px 8px 6px 6px;border-radius:999px;font-size:14px;font-weight:600}
+.avatar{width:32px;height:32px;border-radius:50%;background:var(--mint);color:var(--navy);display:grid;place-items:center;font-weight:800;font-size:13px}
+.user-chip button{background:none;border:0;color:#9FB2D3;font-size:13px;padding:4px 6px;min-height:32px}
+.user-chip button:hover{color:#fff}
+
+/* Hero */
+.hero{background:var(--navy);color:#fff;position:relative;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:0;background:radial-gradient(700px 400px at 85% 20%,rgba(34,197,154,.22),transparent 60%),radial-gradient(600px 500px at 70% 110%,rgba(30,79,216,.35),transparent 60%)}
+.hero .wrap{position:relative;display:grid;grid-template-columns:1.2fr .9fr;gap:40px;align-items:center;padding-top:64px;padding-bottom:72px}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;background:rgba(34,197,154,.14);border:1px solid rgba(34,197,154,.45);color:#9EF0D3;padding:7px 14px;border-radius:999px;font-size:14px;font-weight:700;margin-bottom:22px}
+.hero h1{font-size:clamp(36px,5vw,58px);font-weight:800;margin-bottom:18px}
+.hero h1 em.s{color:var(--mint);font-size:1.08em}
+.hero p.lead{font-size:clamp(17px,1.6vw,19px);color:#C9D6EE;max-width:580px;margin:0 0 30px}
+.hero-ctas{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:34px}
+.hero-facts{display:flex;flex-wrap:wrap;gap:12px 28px;color:#C9D6EE;font-weight:600;font-size:15px}
+.hero-facts span{display:inline-flex;align-items:center;gap:8px}
+.hero-facts svg.i{color:var(--mint)}
+.emblem{position:relative;max-width:420px;margin:0 auto;width:100%}
+.emblem svg{width:100%;height:auto;display:block;filter:drop-shadow(0 30px 60px rgba(0,0,0,.35))}
+.float-card{position:absolute;background:#fff;color:var(--ink);border-radius:14px;padding:12px 16px;box-shadow:var(--shadow);display:flex;gap:10px;align-items:center;font-size:14px;font-weight:700}
+.float-card small{display:block;color:var(--muted);font-weight:500;font-size:12px}
+.fc1{left:-10px;top:18%;animation:bob 5s ease-in-out infinite}
+.fc2{right:-10px;bottom:16%;animation:bob 5s ease-in-out infinite 1.2s}
+.fc-ic{width:36px;height:36px;border-radius:10px;display:grid;place-items:center;flex:none}
+@keyframes bob{50%{transform:translateY(-8px)}}
+
+/* Sections */
+.band{padding:clamp(48px,6vw,84px) 0}
+.sec-head{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap;margin-bottom:34px}
+.sec-head h2{font-size:clamp(28px,3.4vw,40px);font-weight:800;color:var(--navy)}
+.sec-head p{color:var(--muted);max-width:560px;margin:8px 0 0;font-size:17px}
+.kicker{font-size:14px;font-weight:700;color:var(--blue);margin-bottom:8px;display:block}
+
+.grid-courses{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:22px}
+.course{background:#fff;border:1px solid var(--line);border-radius:var(--r);overflow:hidden;display:flex;flex-direction:column;transition:transform .25s,box-shadow .25s}
+.course:hover{transform:translateY(-6px);box-shadow:var(--shadow)}
+.course-top{padding:22px 22px 18px;color:#fff;position:relative;min-height:150px;display:flex;flex-direction:column;justify-content:space-between;gap:16px}
+.course-top .tag{align-self:flex-start;background:rgba(255,255,255,.16);padding:5px 11px;border-radius:999px;font-size:13px;font-weight:700}
+.course-top h3{font-size:22px;font-weight:800}
+.course-top .ic{position:absolute;right:18px;top:18px;width:46px;height:46px;border-radius:12px;background:rgba(255,255,255,.16);display:grid;place-items:center}
+.course-top .ic svg.i{width:26px;height:26px}
+.course-body{padding:20px 22px 22px;display:flex;flex-direction:column;gap:14px;flex:1}
+.course-body p{margin:0;color:var(--muted);font-size:15px}
+.meta{display:flex;gap:16px;flex-wrap:wrap;font-size:14px;color:var(--muted);font-weight:600}
+.meta span{display:inline-flex;align-items:center;gap:6px}
+.meta svg.i{width:17px;height:17px}
+.bar{height:8px;background:var(--line);border-radius:99px;overflow:hidden}
+.bar>i{display:block;height:100%;background:linear-gradient(90deg,var(--blue),var(--mint));border-radius:99px;transition:width .4s}
+.status{display:flex;justify-content:space-between;font-size:13px;font-weight:700;color:var(--muted)}
+.badge-ok{display:inline-flex;align-items:center;gap:6px;color:#0E8F6C;background:var(--mint2);padding:4px 10px;border-radius:999px;font-size:13px;font-weight:700}
+.course-body .btn{margin-top:auto}
+
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+.step{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:24px}
+.step .n{width:44px;height:44px;border-radius:12px;background:var(--navy);color:var(--mint);display:grid;place-items:center;font-weight:800;margin-bottom:14px}
+.step h3{font-size:18px;color:var(--navy);margin-bottom:6px}
+.step p{margin:0;color:var(--muted);font-size:15px}
+
+.cta-band{background:var(--navy);color:#fff;border-radius:24px;padding:clamp(28px,5vw,56px);display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap}
+.cta-band h2{font-size:clamp(26px,3vw,36px)}
+.cta-band p{color:#C9D6EE;margin:10px 0 0;max-width:560px}
+
+footer{background:#061224;color:#8FA3C4;padding:36px 0;font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+footer a{color:#C9D6EE}
+
+/* Aula */
+.aula{display:flex;flex-wrap:wrap;gap:26px;padding:30px 0 70px;align-items:flex-start}
+.side{flex:1 1 280px;max-width:100%;background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:18px}
+.content{flex:999 1 560px;min-width:0}
+.back{display:inline-flex;align-items:center;gap:6px;color:var(--muted);font-weight:700;font-size:14px;text-decoration:none;margin-bottom:14px;background:none;border:0;padding:6px 0;min-height:36px}
+.back:hover{color:var(--blue)}
+.side h3{font-size:18px;color:var(--navy);margin:4px 0 10px}
+.mod-list{list-style:none;margin:14px 0 0;padding:0;display:flex;flex-direction:column;gap:6px}
+.mod-list button{width:100%;text-align:left;display:flex;gap:10px;align-items:center;background:none;border:1px solid transparent;border-radius:12px;padding:10px 12px;color:var(--ink);font-weight:600;font-size:15px;min-height:48px}
+.mod-list button:hover{background:var(--bg)}
+.mod-list button.on{background:#EEF3FF;border-color:#CFDcFF;color:var(--blue)}
+.mod-list .dot{width:26px;height:26px;border-radius:50%;border:2px solid var(--line);display:grid;place-items:center;flex:none;font-size:12px;font-weight:800;color:var(--muted)}
+.mod-list .done .dot{background:var(--mint);border-color:var(--mint);color:var(--navy)}
+.mod-list .exam .dot{border-color:var(--navy);color:var(--navy)}
+.lesson{background:#fff;border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
+.lesson-head{padding:26px 28px 6px}
+.lesson-head .kicker{margin-bottom:6px}
+.lesson-head h2{font-size:clamp(24px,3vw,32px);color:var(--navy)}
+.video{margin:18px 28px 0;border-radius:14px;overflow:hidden;background:var(--navy);aspect-ratio:16/9;position:relative}
+.video iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.video-ph{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;color:#C9D6EE;text-align:center;padding:20px;background:radial-gradient(400px 260px at 70% 30%,rgba(34,197,154,.22),transparent 60%),var(--navy)}
+.video-ph .play{width:70px;height:70px;border-radius:50%;background:rgba(255,255,255,.12);display:grid;place-items:center}
+.video-ph .play svg.i{width:30px;height:30px;color:#fff}
+.prose{padding:22px 28px 10px;max-width:760px}
+.prose h3{font-size:20px;color:var(--navy);margin:22px 0 8px}
+.prose p{margin:0 0 14px}
+.prose ul,.prose ol{margin:0 0 16px;padding-left:22px}
+.prose li{margin-bottom:6px}
+.callout{background:var(--mint2);border-left:0;border-radius:12px;padding:14px 16px;margin:0 0 16px;display:flex;gap:10px}
+.callout svg.i{color:#0E8F6C;margin-top:3px}
+.callout.alert{background:#FFF6E3}
+.callout.alert svg.i{color:#B07A00}
+.lesson-foot{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:18px 28px 26px;border-top:1px solid var(--line);margin-top:10px}
+
+/* Quiz */
+.quiz{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:28px;max-width:820px}
+.quiz h2{font-size:clamp(24px,3vw,32px);color:var(--navy)}
+.qprog{display:flex;justify-content:space-between;font-size:14px;font-weight:700;color:var(--muted);margin:18px 0 8px}
+.qtext{font-size:20px;font-weight:700;color:var(--navy);margin:22px 0 16px;line-height:1.35}
+.opts{display:flex;flex-direction:column;gap:10px}
+.opt{display:flex;gap:12px;align-items:flex-start;border:1.5px solid var(--line);border-radius:14px;padding:14px 16px;cursor:pointer;transition:border-color .15s,background .15s;font-size:16px}
+.opt:hover{border-color:#B9C9F5}
+.opt input{margin-top:4px;width:18px;height:18px;accent-color:var(--blue);flex:none}
+.opt.sel{border-color:var(--blue);background:#F2F6FF}
+.opt.right{border-color:var(--mint);background:var(--mint2)}
+.opt.wrong{border-color:var(--danger);background:#FDEEEE}
+.explain{margin-top:14px;padding:14px 16px;border-radius:12px;background:var(--bg);font-size:15px;color:#33425B}
+.quiz-foot{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:24px}
+.result{text-align:center;padding:12px 0 6px}
+.score{width:150px;height:150px;border-radius:50%;margin:10px auto 18px;display:grid;place-items:center;font-size:40px;font-weight:800;color:var(--navy);background:conic-gradient(var(--c) calc(var(--p)*1%),var(--line) 0)}
+.score span{width:118px;height:118px;border-radius:50%;background:#fff;display:grid;place-items:center}
+.review{margin-top:26px;text-align:left;display:flex;flex-direction:column;gap:12px}
+.review-item{border:1px solid var(--line);border-radius:12px;padding:14px 16px;font-size:15px}
+.review-item b{color:var(--navy)}
+.review-item .ok{color:#0E8F6C;font-weight:700}
+.review-item .no{color:var(--danger);font-weight:700}
+
+/* Certificado */
+.cert-wrap{max-width:900px}
+.cert-wrap canvas{width:100%;height:auto;display:block;border-radius:12px;box-shadow:var(--shadow);background:#fff}
+.cert-actions{display:flex;gap:12px;flex-wrap:wrap;margin:20px 0}
+
+/* Mis cursos */
+.panel{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:24px}
+.row{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;padding:16px 0;border-bottom:1px solid var(--line)}
+.row:last-child{border-bottom:0}
+.row h3{font-size:17px;color:var(--navy)}
+.row small{color:var(--muted)}
+
+/* Modal */
+.modal{position:fixed;inset:0;background:rgba(6,18,36,.7);display:none;align-items:center;justify-content:center;z-index:100;padding:16px}
+.modal.open{display:flex}
+.modal-box{background:#fff;border-radius:22px;max-width:460px;width:100%;padding:30px;box-shadow:0 30px 80px rgba(0,0,0,.4)}
+.modal-box h2{font-size:26px;color:var(--navy);margin-bottom:6px}
+.modal-box p{color:var(--muted);margin:0 0 20px;font-size:15px}
+label{display:block;font-weight:700;font-size:14px;margin:14px 0 6px;color:var(--navy)}
+input[type=text]{width:100%;font:inherit;font-size:16px;padding:13px 14px;border-radius:12px;border:1.5px solid var(--line);background:#fff;color:var(--ink)}
+input[type=text]:focus{border-color:var(--blue)}
+.err{color:var(--danger);font-size:14px;font-weight:600;min-height:20px;margin-top:6px}
+.modal-actions{display:flex;gap:10px;justify-content:flex-end;margin-top:18px;flex-wrap:wrap}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(120px);background:var(--navy);color:#fff;padding:14px 20px;border-radius:12px;font-weight:600;z-index:120;transition:transform .3s;box-shadow:var(--shadow);max-width:90vw}
+.toast.show{transform:translateX(-50%) translateY(0)}
+.note{font-size:13px;color:var(--muted);margin-top:18px}
+
+@media (max-width:900px){
+  .hero .wrap{grid-template-columns:1fr}
+  .emblem{max-width:320px}
+  .steps{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:600px){
+  .steps{grid-template-columns:1fr}
+  .nav-r a.lnk{display:none}
+  .fc1,.fc2{display:none}
+  .lesson-head,.prose,.lesson-foot{padding-left:18px;padding-right:18px}
+  .video{margin-left:18px;margin-right:18px}
+  .quiz{padding:20px}
+  .user-chip .nm{display:none}
+}
+@media print{
+  body *{visibility:hidden}
+  #certPrint,#certPrint *{visibility:visible}
+  #certPrint{position:absolute;left:0;top:0;width:100%}
+  @page{size:landscape;margin:0}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.side-hint{margin:18px 0 0;font-size:13px;font-weight:700;color:var(--muted);text-transform:none}
+.mod-list .mt{flex:1;display:flex;flex-direction:column;line-height:1.3}
+.mod-list .mt small{font-size:12px;font-weight:700;color:var(--muted);margin-bottom:2px}
+.mod-list .on .mt small{color:var(--blue)}
+.mod-list .st{align-self:flex-start;margin-top:6px;font-size:11px;font-weight:700;color:var(--muted);background:var(--bg);border-radius:999px;padding:3px 8px;white-space:nowrap;flex:none}
+.mod-list .st.ok{color:#0E8F6C;background:var(--mint2)}
+.mod-list .st.now{color:#fff;background:var(--blue)}
+.mod-list .sep{font-size:12px;font-weight:700;color:var(--muted);padding:12px 4px 2px;border-top:1px solid var(--line);margin-top:6px}
+.mod-list button{border:1px solid var(--line)!important;background:#fff}
+.mod-list button.on{background:#EEF3FF;border-color:#B9C9F5!important}
+.mod-list .exam{background:#F6F8FC}
+.yt-link{margin:10px 28px 0;font-size:14px;font-weight:600}
+@media (max-width:600px){.yt-link{margin-left:18px;margin-right:18px}}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="shield" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></symbol>
+    <symbol id="book" viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></symbol>
+    <symbol id="clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></symbol>
+    <symbol id="list" viewBox="0 0 24 24"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></symbol>
+    <symbol id="award" viewBox="0 0 24 24"><circle cx="12" cy="8" r="6"/><path d="M15.5 13 17 22l-5-3-5 3 1.5-9"/></symbol>
+    <symbol id="check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+    <symbol id="arrowL" viewBox="0 0 24 24"><path d="M19 12H5M11 18l-6-6 6-6"/></symbol>
+    <symbol id="arrowR" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+    <symbol id="play" viewBox="0 0 24 24"><path d="M7 4v16l13-8z"/></symbol>
+    <symbol id="info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></symbol>
+    <symbol id="alert" viewBox="0 0 24 24"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4M12 17h.01"/></symbol>
+    <symbol id="globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15 15 0 0 1 0 20M12 2a15 15 0 0 0 0 20"/></symbol>
+    <symbol id="bank" viewBox="0 0 24 24"><path d="M3 21h18M5 21V10M19 21V10M9 21V10M15 21V10M2 10l10-7 10 7z"/></symbol>
+    <symbol id="building" viewBox="0 0 24 24"><rect x="4" y="2" width="16" height="20" rx="1"/><path d="M9 22v-4h6v4M8 6h.01M12 6h.01M16 6h.01M8 10h.01M12 10h.01M16 10h.01M8 14h.01M12 14h.01M16 14h.01"/></symbol>
+    <symbol id="clip" viewBox="0 0 24 24"><rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="m9 14 2 2 4-4"/></symbol>
+    <symbol id="scale" viewBox="0 0 24 24"><path d="M12 3v18M7 21h10M5 7h14M5 7l-3 7a4 4 0 0 0 6 0zM19 7l-3 7a4 4 0 0 0 6 0z"/></symbol>
+    <symbol id="user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></symbol>
+    <symbol id="download" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></symbol>
+    <symbol id="printer" viewBox="0 0 24 24"><path d="M6 9V2h12v7M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></symbol>
+    <symbol id="redo" viewBox="0 0 24 24"><path d="M1 4v6h6"/><path d="M3.5 15a9 9 0 1 0 2.1-9.4L1 10"/></symbol>
+  </defs>
+</svg>
+
+<header class="top">
+  <div class="wrap nav">
+    <a class="brand" href="#inicio" aria-label="Academia de Cumplimiento, inicio">
+      <span class="brand-mark"><svg class="i"><use href="#shield"/></svg></span>
+      <span><b>Academia de Cumplimiento</b><small>Cumplimiento &amp; Consultoría S.A.S.</small></span>
+    </a>
+    <div class="nav-r">
+      <a class="lnk" href="#inicio">Inicio</a>
+      <a class="lnk" href="#cursos">Cursos</a>
+      <a class="lnk" href="#mis-cursos">Mis cursos</a>
+      <div id="userSlot"></div>
+    </div>
+  </div>
+</header>
+
+<main id="app"></main>
+
+<footer>
+  <div class="wrap">
+    <div>© <span id="yr"></span> Cumplimiento &amp; Consultoría S.A.S. · Barranquilla, Colombia</div>
+    <div><a href="https://cumplimientoyconsultoria.com/" target="_blank" rel="noopener">cumplimientoyconsultoria.com</a> · WhatsApp <a href="https://wa.me/573009928189" target="_blank" rel="noopener">+57 300 992 8189</a></div>
+  </div>
+</footer>
+
+<!-- Modal de ingreso -->
+<div class="modal" id="loginModal" role="dialog" aria-modal="true" aria-labelledby="loginTitle">
+  <form class="modal-box" id="loginForm" novalidate>
+    <h2 id="loginTitle">Ingresa a la Academia</h2>
+    <p>Escribe tu nombre tal como quieres que aparezca en tus certificados. Es gratis y no necesitas contraseña.</p>
+    <label for="inNombre">Nombre completo</label>
+    <input type="text" id="inNombre" autocomplete="name" placeholder="Ej: María Fernanda Gómez" maxlength="70">
+    <label for="inEmpresa">Empresa (opcional)</label>
+    <input type="text" id="inEmpresa" autocomplete="organization" placeholder="Ej: Servicios del Caribe S.A.S." maxlength="80">
+    <div class="err" id="loginErr" aria-live="polite"></div>
+    <div class="modal-actions">
+      <button type="button" class="btn btn-ghost" id="loginCancel">Cancelar</button>
+      <button type="submit" class="btn btn-primary">Comenzar</button>
+    </div>
+  </form>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+{
+/* =====================================================================
+   CONFIGURACIÓN DE CURSOS
+   - Para agregar un video de YouTube a un módulo, copia el ID del video
+     (lo que va después de "watch?v=" en el enlace) en el campo video.
+     Ej: https://www.youtube.com/watch?v=AbC123xYz  ->  video: 'AbC123xYz'
+   - Puntaje mínimo para aprobar: NOTA_MINIMA (en porcentaje).
+   ===================================================================== */
+const NOTA_MINIMA = 80;
+const EMPRESA = 'Cumplimiento & Consultoría S.A.S.';
+
+const CURSOS = [
+{
+  id:'fundamentos', titulo:'Fundamentos de LA/FT/FPADM', tag:'Curso base', icono:'globe',
+  color:'linear-gradient(135deg,#0f2747,#1E4FD8)', duracion:'45 min',
+  resumen:'Qué es el lavado de activos, la financiación del terrorismo y el financiamiento de la proliferación de armas, y por qué toda empresa debe prevenirlos.',
+  modulos:[
+    {titulo:'Introducción al lavado de activos', video:'-Dj0bXpn9mo', html:`
+      <p>El <strong>lavado de activos (LA)</strong> es el proceso mediante el cual se busca dar apariencia de legalidad a dinero o bienes que provienen de actividades ilícitas, como el narcotráfico, la extorsión, la corrupción, el contrabando o la trata de personas. En Colombia es un delito tipificado en el artículo 323 del Código Penal.</p>
+      <h3>Las tres etapas del lavado</h3>
+      <ol>
+        <li><strong>Colocación:</strong> el dinero ilícito se introduce en la economía formal, por ejemplo mediante depósitos, compras en efectivo o fraccionamiento de operaciones.</li>
+        <li><strong>Estratificación u ocultamiento:</strong> se hacen muchas operaciones para alejar el dinero de su origen y dificultar su rastreo (transferencias, compraventas, empresas de fachada).</li>
+        <li><strong>Integración:</strong> los recursos regresan a la economía con apariencia legal, por ejemplo como inversiones, bienes o utilidades de un negocio.</li>
+      </ol>
+      <div class="callout"><svg class="i"><use href="#info"/></svg><div>Las empresas reales son atractivas para los lavadores precisamente porque dan apariencia de legalidad. Por eso cualquier empresa, sin importar su tamaño, puede ser utilizada.</div></div>`},
+    {titulo:'Financiación del terrorismo y FPADM', video:'t7JjNaEOrVE', html:`
+      <p>La <strong>financiación del terrorismo (FT)</strong> consiste en recolectar, proveer o administrar recursos para apoyar a personas u organizaciones terroristas o sus actividades. A diferencia del lavado, <strong>el dinero puede tener un origen lícito</strong>: lo que importa es su destino.</p>
+      <p>El <strong>financiamiento de la proliferación de armas de destrucción masiva (FPADM)</strong> es el apoyo financiero o de bienes para fabricar, adquirir, transportar o usar armas nucleares, químicas o biológicas, en contravía de las resoluciones del Consejo de Seguridad de las Naciones Unidas.</p>
+      <h3>Listas vinculantes</h3>
+      <p>Colombia está obligada a aplicar las listas del Consejo de Seguridad de la ONU. Toda empresa obligada debe consultar a sus contrapartes en estas listas; si aparece una coincidencia, debe actuar de inmediato e informar a las autoridades.</p>
+      <div class="callout alert"><svg class="i"><use href="#alert"/></svg><div>LA busca <em>esconder el origen</em> del dinero. FT y FPADM buscan <em>esconder el destino</em>. Ambos se previenen conociendo bien con quién hacemos negocios.</div></div>`},
+    {titulo:'Marco internacional y nacional', video:'xGPdfiaOTls', html:`
+      <h3>Internacional</h3>
+      <ul>
+        <li><strong>GAFI</strong> (Grupo de Acción Financiera Internacional): emite las <strong>40 Recomendaciones</strong>, el estándar mundial contra el LA/FT/FPADM.</li>
+        <li><strong>GAFILAT</strong>: organismo regional del que Colombia hace parte, que evalúa a los países de la región.</li>
+      </ul>
+      <h3>Colombia</h3>
+      <ul>
+        <li><strong>UIAF</strong> (Unidad de Información y Análisis Financiero): creada por la Ley 526 de 1999. Recibe y analiza los reportes de operaciones sospechosas (ROS).</li>
+        <li><strong>Superintendencias</strong>: cada una exige un sistema de prevención a sus vigiladas. Por ejemplo, la Superintendencia Financiera exige el <strong>SARLAFT</strong> y la Superintendencia de Sociedades exige el <strong>SAGRILAFT</strong> o el <strong>Régimen de Medidas Mínimas</strong>.</li>
+      </ul>
+      <h3>Enfoque basado en riesgo</h3>
+      <p>La regla general es: <strong>a mayor riesgo, mayores controles</strong>. Cada empresa debe conocer sus propios riesgos y ajustar sus medidas a ellos, en lugar de aplicar una receta igual para todos.</p>`},
+    {titulo:'Riesgos, factores y señales de alerta', video:'b9LPjOY-wDY', html:`
+      <h3>Riesgos asociados</h3>
+      <p>Cuando una empresa es usada para LA/FT/FPADM, se expone a cuatro riesgos:</p>
+      <ul>
+        <li><strong>Legal:</strong> sanciones, multas u obligaciones de indemnizar.</li>
+        <li><strong>Reputacional:</strong> pérdida de confianza y de clientes por mala imagen.</li>
+        <li><strong>Operativo:</strong> pérdidas por fallas en procesos, personas o tecnología.</li>
+        <li><strong>De contagio:</strong> pérdidas por la acción de un vinculado (cliente, socio, proveedor).</li>
+      </ul>
+      <h3>Factores de riesgo</h3>
+      <p>Son los agentes que generan el riesgo: <strong>contrapartes</strong> (clientes, proveedores, empleados, socios), <strong>productos</strong>, <strong>canales de distribución</strong> y <strong>jurisdicciones</strong> (zonas geográficas).</p>
+      <h3>Algunas señales de alerta</h3>
+      <ul>
+        <li>Pagos en efectivo inusuales o fraccionados para evitar controles.</li>
+        <li>Negativa a entregar información o documentos.</li>
+        <li>Terceros sin relación que pagan por el cliente.</li>
+        <li>Operaciones que no corresponden con la actividad económica declarada.</li>
+        <li>Personas Expuestas Políticamente (PEP) sin una debida diligencia adecuada.</li>
+      </ul>`}
+  ],
+  evaluacion:[
+    {p:'¿Cuál es el orden correcto de las etapas del lavado de activos?', o:['Colocación, estratificación e integración','Integración, colocación y estratificación','Estratificación, integración y colocación','Identificación, medición y control'], c:0, e:'Primero el dinero se introduce (colocación), luego se oculta su origen (estratificación) y finalmente regresa con apariencia legal (integración).'},
+    {p:'¿Qué diferencia principal tiene la financiación del terrorismo frente al lavado de activos?', o:['El dinero de la FT puede tener origen lícito','La FT solo usa criptomonedas','La FT no es un delito en Colombia','En la FT el dinero siempre proviene del narcotráfico'], c:0, e:'En la FT importa el destino de los recursos; estos pueden provenir de actividades legales.'},
+    {p:'¿Qué significa la sigla FPADM?', o:['Financiamiento de la Proliferación de Armas de Destrucción Masiva','Fondo de Prevención de Actividades Delictivas Masivas','Financiación de Partidos y Asociaciones Democráticas','Fiscalización de Pagos en Divisas y Monedas'], c:0, e:'FPADM es el financiamiento de la proliferación de armas nucleares, químicas o biológicas.'},
+    {p:'¿Qué entidad colombiana recibe los Reportes de Operaciones Sospechosas (ROS)?', o:['La DIAN','La UIAF','La Registraduría','El Banco de la República'], c:1, e:'La Unidad de Información y Análisis Financiero (UIAF), creada por la Ley 526 de 1999.'},
+    {p:'¿Qué organismo emite las 40 Recomendaciones contra el LA/FT/FPADM?', o:['El FMI','La OCDE','El GAFI','La ONU'], c:2, e:'El Grupo de Acción Financiera Internacional (GAFI) emite las 40 Recomendaciones.'},
+    {p:'¿Cuál de estos NO es uno de los riesgos asociados al LA/FT/FPADM?', o:['Riesgo reputacional','Riesgo de contagio','Riesgo cambiario','Riesgo legal'], c:2, e:'Los riesgos asociados son legal, reputacional, operativo y de contagio.'},
+    {p:'¿Cuál de estos es un factor de riesgo de LA/FT/FPADM?', o:['Las jurisdicciones','El clima','La tasa de interés','El número de sedes'], c:0, e:'Los factores de riesgo son contrapartes, productos, canales de distribución y jurisdicciones.'},
+    {p:'Un cliente insiste en pagar en efectivo en varias cuotas pequeñas el mismo día. Esto es:', o:['Una práctica normal que no requiere atención','Una señal de alerta que debe analizarse','Una obligación legal del cliente','Un beneficio para la empresa'], c:1, e:'El fraccionamiento de pagos en efectivo es una señal de alerta típica que debe analizarse y, si corresponde, reportarse.'}
+  ]
+},
+{
+  id:'sarlaft', titulo:'SARLAFT', tag:'Sector financiero y vigilados', icono:'bank',
+  color:'linear-gradient(135deg,#08172d,#1a3f7a)', duracion:'50 min',
+  resumen:'Sistema de Administración del Riesgo de LA/FT: etapas, elementos, conocimiento del cliente y reportes a la UIAF.',
+  modulos:[
+    {titulo:'El SARLAFT y quién lo aplica', video:'cT5TU1lrJZc', html:`
+      <p>El <strong>SARLAFT</strong> (Sistema de Administración del Riesgo de Lavado de Activos y de la Financiación del Terrorismo) es el sistema que deben implementar las entidades vigiladas por la <strong>Superintendencia Financiera de Colombia</strong>, regulado en su Circular Básica Jurídica. Otras superintendencias, como la de Economía Solidaria, exigen sistemas SARLAFT a sus vigiladas con reglas propias.</p>
+      <p>El sistema tiene dos fases:</p>
+      <ul>
+        <li><strong>Prevención:</strong> evitar que recursos ilícitos ingresen a la entidad.</li>
+        <li><strong>Control:</strong> detectar y reportar las operaciones que se intenten realizar o se hayan realizado para dar apariencia de legalidad a recursos ilícitos.</li>
+      </ul>
+      <div class="callout"><svg class="i"><use href="#info"/></svg><div>Con la actualización conocida como <strong>SARLAFT 4.0</strong> se reforzó el enfoque basado en riesgo, el conocimiento de terceros (no solo clientes) y la incorporación del FPADM.</div></div>`},
+    {titulo:'Etapas del SARLAFT', video:'9SXTyCjgiBU', html:`
+      <p>El SARLAFT funciona como un ciclo de gestión del riesgo con cuatro etapas:</p>
+      <ol>
+        <li><strong>Identificación:</strong> reconocer los riesgos de LA/FT a los que está expuesta la entidad, por cada factor de riesgo (clientes, productos, canales y jurisdicciones), incluso antes de lanzar un producto nuevo.</li>
+        <li><strong>Medición o evaluación:</strong> estimar la probabilidad de que ocurra el riesgo y su impacto. El resultado es el <strong>riesgo inherente</strong>.</li>
+        <li><strong>Control:</strong> aplicar medidas para reducir la probabilidad o el impacto. Lo que queda después de los controles es el <strong>riesgo residual</strong>.</li>
+        <li><strong>Monitoreo:</strong> hacer seguimiento permanente al perfil de riesgo y a la eficacia de los controles, y detectar operaciones inusuales.</li>
+      </ol>
+      <div class="callout alert"><svg class="i"><use href="#alert"/></svg><div>Riesgo inherente = antes de controles. Riesgo residual = después de controles.</div></div>`},
+    {titulo:'Elementos del SARLAFT', video:'v0biGSMjVM0', html:`
+      <p>Los elementos son las herramientas con las que el sistema funciona en el día a día:</p>
+      <ul>
+        <li><strong>Políticas:</strong> lineamientos generales aprobados por la junta directiva.</li>
+        <li><strong>Procedimientos:</strong> pasos concretos para aplicar las políticas.</li>
+        <li><strong>Documentación:</strong> manuales, registros y soportes que dejan evidencia.</li>
+        <li><strong>Estructura organizacional:</strong> funciones de la junta directiva, el representante legal y el <strong>oficial de cumplimiento</strong>.</li>
+        <li><strong>Órganos de control:</strong> revisoría fiscal y auditoría interna.</li>
+        <li><strong>Infraestructura tecnológica:</strong> herramientas para consolidar información y monitorear operaciones.</li>
+        <li><strong>Divulgación y capacitación:</strong> formación periódica a empleados y reportes internos y externos.</li>
+      </ul>`},
+    {titulo:'Conocimiento del cliente y reportes', video:'uJb1GDM8YqQ', html:`
+      <h3>Conocimiento del cliente</h3>
+      <p>Antes de vincular a un cliente, la entidad debe identificarlo, verificar su información, conocer su actividad económica, el origen de sus recursos y su <strong>beneficiario final</strong>. La información debe actualizarse con una frecuencia que depende del nivel de riesgo.</p>
+      <p>Las <strong>Personas Expuestas Políticamente (PEP)</strong> requieren una debida diligencia intensificada.</p>
+      <h3>Reporte de Operaciones Sospechosas (ROS)</h3>
+      <ul>
+        <li>Se envía a la <strong>UIAF</strong> cuando, después del análisis, una operación inusual se considera sospechosa.</li>
+        <li><strong>No se necesita tener certeza</strong> de que hay un delito ni identificar cuál es.</li>
+        <li>El reporte es <strong>confidencial</strong>: nunca se le informa al cliente que fue reportado.</li>
+      </ul>
+      <div class="callout"><svg class="i"><use href="#info"/></svg><div>Operación inusual: no encaja con el perfil del cliente. Operación sospechosa: inusual y sin justificación razonable después de analizarla.</div></div>`}
+  ],
+  evaluacion:[
+    {p:'¿Qué superintendencia exige el SARLAFT a las entidades del sector financiero?', o:['Superintendencia de Sociedades','Superintendencia Financiera de Colombia','Superintendencia de Industria y Comercio','Superintendencia de Salud'], c:1, e:'El SARLAFT para entidades financieras lo regula la Superintendencia Financiera en su Circular Básica Jurídica.'},
+    {p:'¿Cuáles son las etapas del SARLAFT?', o:['Identificación, medición, control y monitoreo','Colocación, estratificación e integración','Planear, hacer, verificar y actuar','Diseño, aprobación, auditoría y cierre'], c:0, e:'El SARLAFT gestiona el riesgo en cuatro etapas: identificación, medición, control y monitoreo.'},
+    {p:'El riesgo que permanece después de aplicar los controles se llama:', o:['Riesgo inherente','Riesgo residual','Riesgo de contagio','Riesgo operativo'], c:1, e:'El riesgo residual es el que queda después de los controles; el inherente es el previo.'},
+    {p:'¿Cuáles son las dos fases del SARLAFT?', o:['Prevención y control','Compra y venta','Registro y archivo','Denuncia y sanción'], c:0, e:'La prevención evita el ingreso de recursos ilícitos y el control los detecta y reporta.'},
+    {p:'Para enviar un ROS a la UIAF:', o:['Se requiere certeza de que hubo un delito','Hay que identificar el delito exacto','No se necesita certeza del delito','Se debe pedir autorización al cliente'], c:2, e:'El ROS no exige certeza ni tipificar el delito; basta con que la operación sea sospechosa tras el análisis.'},
+    {p:'¿Se le puede informar al cliente que fue objeto de un ROS?', o:['Sí, siempre','Solo si lo pide por escrito','No, el reporte es confidencial','Sí, después de 30 días'], c:2, e:'El ROS es reservado; informar al cliente está prohibido.'},
+    {p:'¿Cuál de estos es un elemento del SARLAFT?', o:['La infraestructura tecnológica','La publicidad','El inventario','La nómina'], c:0, e:'Los elementos incluyen políticas, procedimientos, documentación, estructura, órganos de control, infraestructura tecnológica, divulgación y capacitación.'},
+    {p:'Las Personas Expuestas Políticamente (PEP) requieren:', o:['No ser vinculadas nunca','Una debida diligencia intensificada','Pagar una tarifa mayor','Solo una firma'], c:1, e:'Ser PEP no impide la vinculación, pero exige debida diligencia intensificada.'}
+  ]
+},
+{
+  id:'sagrilaft', titulo:'SAGRILAFT', tag:'Supersociedades · Capítulo X', icono:'building',
+  color:'linear-gradient(135deg,#0d3b5e,#22C59A)', duracion:'55 min',
+  resumen:'Sistema de Autocontrol y Gestión del Riesgo Integral LA/FT/FPADM para empresas vigiladas por la Superintendencia de Sociedades.',
+  modulos:[
+    {titulo:'Introducción al SAGRILAFT', video:'LU7rLUJ1UJ0', html:`
+      <p>El <strong>SAGRILAFT</strong> (Sistema de Autocontrol y Gestión del Riesgo Integral de LA/FT/FPADM) está regulado en el <strong>Capítulo X de la Circular Básica Jurídica de la Superintendencia de Sociedades</strong>.</p>
+      <p>Hace parte del Régimen de Autocontrol y Gestión del Riesgo Integral, que tiene dos modalidades:</p>
+      <ul>
+        <li><strong>SAGRILAFT:</strong> el régimen robusto, para las empresas con mayor exposición.</li>
+        <li><strong>Régimen de Medidas Mínimas:</strong> obligaciones puntuales para otras empresas obligadas (tiene su propio curso).</li>
+      </ul>
+      <h3>¿Quiénes están obligados?</h3>
+      <p>Las sociedades, empresas unipersonales y sucursales de sociedades extranjeras vigiladas o controladas por la Superintendencia de Sociedades que superen los umbrales de ingresos o activos que fija la norma, y algunas empresas de sectores de mayor riesgo.</p>
+      <div class="callout alert"><svg class="i"><use href="#alert"/></svg><div>Los umbrales y la forma de medirlos se actualizan. Antes de concluir si su empresa está obligada, consulte la versión vigente del Capítulo X o a su asesor de cumplimiento.</div></div>`},
+    {titulo:'Elementos y Oficial de Cumplimiento', video:'OFVrTMPQi5c', html:`
+      <p>El SAGRILAFT debe considerar los riesgos propios de cada empresa y su materialidad, analizando el tipo de negocio, la operación, el tamaño y las zonas geográficas.</p>
+      <h3>Elementos principales</h3>
+      <ul>
+        <li><strong>Diseño y aprobación:</strong> la junta directiva o el máximo órgano social aprueba la política LA/FT/FPADM.</li>
+        <li><strong>Auditoría y cumplimiento:</strong> verificación periódica del funcionamiento del sistema.</li>
+        <li><strong>Divulgación y capacitación:</strong> el sistema debe darse a conocer y capacitar a empleados y vinculados.</li>
+        <li><strong>Asignación de funciones:</strong> responsables claros para cada etapa.</li>
+        <li><strong>Matriz de riesgo:</strong> identificación y medición de los riesgos por factor.</li>
+      </ul>
+      <h3>Oficial de Cumplimiento</h3>
+      <p>Es la persona encargada de promover y desarrollar los procedimientos del sistema. Debe tener conocimiento en gestión de riesgos, contar con capacidad de decisión y presentar informes al máximo órgano social. La empresa debe designar un oficial principal y uno suplente.</p>
+      <div class="callout"><svg class="i"><use href="#info"/></svg><div>El Oficial de Cumplimiento puede ser externo a la empresa. Por eso existe el servicio de <strong>outsourcing de oficial de cumplimiento</strong>.</div></div>`},
+    {titulo:'Debida diligencia', video:'G1S7I2bJ-Mo', html:`
+      <p>La <strong>debida diligencia</strong> es el conjunto de medidas para conocer a las contrapartes: clientes, proveedores, empleados, socios y demás vinculados.</p>
+      <h3>¿Qué incluye?</h3>
+      <ul>
+        <li>Identificar a la contraparte y verificar su identidad con documentos confiables.</li>
+        <li>Identificar al <strong>beneficiario final</strong>: la persona natural que finalmente controla o se beneficia.</li>
+        <li>Entender el propósito y la naturaleza de la relación comercial.</li>
+        <li>Consultar las <strong>listas vinculantes</strong> y otras fuentes.</li>
+        <li>Hacer seguimiento continuo a la relación.</li>
+      </ul>
+      <h3>Debida diligencia intensificada</h3>
+      <p>Se aplica cuando el riesgo es mayor, por ejemplo con <strong>PEP</strong>, contrapartes ubicadas en países de alto riesgo según el GAFI, o actividades con <strong>activos virtuales</strong>. Implica más información, aprobación de un nivel superior y monitoreo más estricto.</p>`},
+    {titulo:'Reportes y consecuencias', video:'cF501eYBDLg', html:`
+      <h3>Reporte de Operaciones Sospechosas</h3>
+      <p>Cuando, después del análisis, una operación se considera sospechosa, el Oficial de Cumplimiento debe reportarla a la <strong>UIAF</strong> a través de su plataforma (SIREL). El reporte es confidencial y no requiere certeza del delito.</p>
+      <p>Si durante el periodo definido no se detectaron operaciones sospechosas, la norma puede exigir reportar esa <strong>ausencia de ROS</strong>.</p>
+      <h3>Reportes a la Superintendencia</h3>
+      <p>Las empresas obligadas deben enviar a la Superintendencia de Sociedades los informes que esta solicite sobre el SAGRILAFT.</p>
+      <h3>Consecuencias del incumplimiento</h3>
+      <p>La Superintendencia de Sociedades puede imponer <strong>multas y otras sanciones administrativas</strong> a la empresa, sus administradores, el revisor fiscal y el Oficial de Cumplimiento, sin perjuicio de las responsabilidades penales.</p>
+      <div class="callout alert"><svg class="i"><use href="#alert"/></svg><div>Tener el manual en un cajón no es cumplir. El sistema debe estar funcionando y dejar evidencia.</div></div>`}
+  ],
+  evaluacion:[
+    {p:'¿En qué norma está regulado el SAGRILAFT?', o:['Capítulo X de la Circular Básica Jurídica de la Supersociedades','Estatuto Tributario','Código Sustantivo del Trabajo','Capítulo XIII de la Circular Básica Jurídica de la Superfinanciera'], c:0, e:'El SAGRILAFT está en el Capítulo X de la Circular Básica Jurídica de la Superintendencia de Sociedades.'},
+    {p:'¿Quién aprueba la política LA/FT/FPADM del SAGRILAFT?', o:['El contador','La junta directiva o el máximo órgano social','Cualquier empleado','La UIAF'], c:1, e:'El diseño y la aprobación corresponden a la junta directiva o al máximo órgano social.'},
+    {p:'¿Qué es el beneficiario final?', o:['El cliente que más compra','La persona natural que finalmente controla o se beneficia de la contraparte','El banco que recibe el pago','El revisor fiscal'], c:1, e:'El beneficiario final es la persona natural que en últimas posee, controla o se beneficia.'},
+    {p:'¿Cuándo se aplica la debida diligencia intensificada?', o:['Nunca','Solo con empleados nuevos','Cuando el riesgo es mayor, por ejemplo con PEP','Solo con clientes extranjeros sin excepción'], c:2, e:'Se aplica en situaciones de mayor riesgo: PEP, jurisdicciones de alto riesgo, activos virtuales, entre otras.'},
+    {p:'¿El Oficial de Cumplimiento puede ser externo a la empresa?', o:['No, nunca','Sí, puede ser contratado externamente','Solo si es abogado','Solo en empresas públicas'], c:1, e:'La norma permite que el Oficial de Cumplimiento sea externo, siempre que cumpla los requisitos.'},
+    {p:'¿A qué entidad se reportan las operaciones sospechosas detectadas en el SAGRILAFT?', o:['A la UIAF','A la alcaldía','Al cliente','A la Cámara de Comercio'], c:0, e:'Los ROS se envían a la UIAF.'},
+    {p:'¿Qué puede pasar si una empresa obligada no implementa el SAGRILAFT?', o:['Nada, es voluntario','La Supersociedades puede imponer multas y sanciones','Solo recibe una felicitación','Pierde el NIT automáticamente'], c:1, e:'La Superintendencia de Sociedades puede sancionar a la empresa y a sus responsables.'},
+    {p:'¿Cuál de estas acciones hace parte de la debida diligencia?', o:['Consultar a la contraparte en listas vinculantes','Publicar los datos del cliente en redes','Pedirle al cliente que firme sin leer','Evitar pedir documentos'], c:0, e:'La consulta en listas vinculantes es parte esencial de la debida diligencia.'}
+  ]
+},
+{
+  id:'rmm', titulo:'Régimen de Medidas Mínimas', tag:'Supersociedades · Capítulo X', icono:'clip',
+  color:'linear-gradient(135deg,#123a6b,#3B6BF0)', duracion:'35 min',
+  resumen:'Las obligaciones puntuales de prevención LA/FT/FPADM para las empresas que no deben implementar un SAGRILAFT completo.',
+  modulos:[
+    {titulo:'Introducción al Régimen de Medidas Mínimas', video:'tQbf9rYu8Lg', html:`
+      <p>El <strong>Régimen de Medidas Mínimas (RMM)</strong> hace parte del Capítulo X de la Circular Básica Jurídica de la Superintendencia de Sociedades. Contiene <strong>obligaciones puntuales</strong> de autogestión y control del riesgo LA/FT/FPADM, más sencillas que las de un SAGRILAFT completo.</p>
+      <h3>¿A quién aplica?</h3>
+      <p>A las empresas que la Superintendencia de Sociedades determine según su sector, sus ingresos o sus activos, y que no estén obligadas a un SAGRILAFT. Las condiciones exactas se actualizan, por lo que conviene verificarlas cada año con la información financiera de cierre.</p>
+      <div class="callout"><svg class="i"><use href="#info"/></svg><div>Una empresa que no esté obligada puede adoptar el RMM o un SAGRILAFT <strong>como buena práctica</strong>. Muchas grandes empresas exigen a sus proveedores tener medidas de prevención.</div></div>`},
+    {titulo:'Debida diligencia y medidas simplificadas', video:'z7rqRViLnIY', html:`
+      <p>El corazón del RMM es la <strong>debida diligencia</strong> sobre las contrapartes:</p>
+      <ul>
+        <li>Identificar a la contraparte y verificar su identidad.</li>
+        <li>Identificar al beneficiario final.</li>
+        <li>Consultar las listas vinculantes.</li>
+        <li>Conocer el propósito de la relación comercial.</li>
+      </ul>
+      <h3>Medidas simplificadas e intensificadas</h3>
+      <p>Cuando el riesgo es <strong>menor</strong>, pueden aplicarse <strong>medidas simplificadas</strong> de debida diligencia, por ejemplo con menos documentos o actualizaciones menos frecuentes. Cuando el riesgo es <strong>mayor</strong>, deben aplicarse medidas intensificadas.</p>
+      <div class="callout alert"><svg class="i"><use href="#alert"/></svg><div>Simplificar no significa omitir. Incluso con medidas simplificadas hay que identificar a la contraparte y consultar las listas vinculantes.</div></div>`},
+    {titulo:'Aprobación, reportes y evidencia', video:'DtFAgRe39zw', html:`
+      <h3>Aprobación</h3>
+      <p>El Régimen de Medidas Mínimas debe quedar aprobado por el <strong>máximo órgano social</strong>, con un <strong>acta</strong> que lo soporte.</p>
+      <h3>Reportes</h3>
+      <ul>
+        <li>Reportar a la <strong>UIAF</strong> las operaciones sospechosas que se detecten.</li>
+        <li>Atender los requerimientos e informes que solicite la Superintendencia de Sociedades.</li>
+      </ul>
+      <h3>Evidencia y actualización</h3>
+      <p>La empresa debe <strong>conservar los documentos</strong> de la debida diligencia y actualizar el régimen cuando cambien sus circunstancias, por ejemplo si abre nuevos productos, mercados o canales.</p>`}
+  ],
+  evaluacion:[
+    {p:'El Régimen de Medidas Mínimas está regulado en:', o:['El Capítulo X de la Circular Básica Jurídica de la Supersociedades','La Ley de Tránsito','El Código de Comercio, libro primero','El Estatuto del Consumidor'], c:0, e:'El RMM hace parte del Capítulo X de la Circular Básica Jurídica de la Superintendencia de Sociedades.'},
+    {p:'¿Cómo se compara el RMM con el SAGRILAFT?', o:['Es más exigente','Contiene obligaciones puntuales, más sencillas','Es idéntico','No tiene relación con el LA/FT/FPADM'], c:1, e:'El RMM contiene obligaciones puntuales; el SAGRILAFT es el régimen robusto.'},
+    {p:'¿Cuándo se pueden aplicar medidas simplificadas de debida diligencia?', o:['Siempre, sin excepción','Cuando el riesgo es menor','Cuando el cliente lo pide','Nunca'], c:1, e:'Las medidas simplificadas proceden cuando el riesgo es menor.'},
+    {p:'Aplicar medidas simplificadas significa que:', o:['Ya no se consultan las listas vinculantes','Se sigue identificando a la contraparte, pero con requisitos ajustados al menor riesgo','No se guarda ningún documento','Se elimina la debida diligencia'], c:1, e:'Simplificar no es omitir: la identificación y la consulta en listas se mantienen.'},
+    {p:'¿Quién debe aprobar el Régimen de Medidas Mínimas?', o:['El máximo órgano social, mediante acta','El cliente principal','El proveedor de software','La UIAF'], c:0, e:'El RMM debe aprobarse por el máximo órgano social y quedar en un acta.'},
+    {p:'Una empresa no obligada puede adoptar el RMM:', o:['No, está prohibido','Sí, como buena práctica','Solo con permiso del alcalde','Solo si es extranjera'], c:1, e:'Las empresas no obligadas pueden adoptarlo voluntariamente como buena práctica.'}
+  ]
+},
+{
+  id:'ptee', titulo:'Programa de Transparencia y Ética Empresarial (PTEE)', tag:'Anticorrupción · Capítulo XIII', icono:'scale',
+  color:'linear-gradient(135deg,#08172d,#0E8F6C)', duracion:'50 min',
+  resumen:'Prevención del soborno transnacional y la corrupción: marco legal, elementos del programa y consecuencias.',
+  modulos:[
+    {titulo:'Introducción al PTEE', video:'KMvvAWlFIE4', html:`
+      <p>El <strong>Programa de Transparencia y Ética Empresarial (PTEE)</strong> es el conjunto de políticas, procedimientos y controles que una empresa adopta para <strong>prevenir el soborno transnacional y otras prácticas corruptas</strong>.</p>
+      <h3>Marco normativo</h3>
+      <ul>
+        <li><strong>Ley 1778 de 2016:</strong> responsabilidad administrativa de las personas jurídicas por soborno transnacional.</li>
+        <li><strong>Ley 2195 de 2022:</strong> medidas de transparencia y lucha contra la corrupción; su artículo 9 adicionó el artículo 34-7 a la Ley 1474 de 2011 sobre los PTEE.</li>
+        <li><strong>Capítulo XIII de la Circular Básica Jurídica de la Superintendencia de Sociedades</strong> (Circular Externa 100-000011 de 2021 y sus modificaciones): órdenes obligatorias para sus sujetos obligados.</li>
+      </ul>
+      <div class="callout"><svg class="i"><use href="#info"/></svg><div>Otras superintendencias, como las de Transporte y de Vigilancia y Seguridad Privada, han expedido sus propias reglas de PTEE para sus sectores.</div></div>`},
+    {titulo:'Soborno transnacional y corrupción', video:'O5c2mAB3X-s', html:`
+      <h3>Soborno transnacional</h3>
+      <p>Ocurre cuando una persona jurídica, por medio de sus empleados, administradores, asociados o contratistas, <strong>da, ofrece o promete</strong> a un <strong>servidor público extranjero</strong> dinero, bienes o cualquier beneficio, a cambio de que realice, omita o retarde un acto relacionado con un negocio o transacción internacional.</p>
+      <h3>Corrupción</h3>
+      <p>Abarca las conductas encaminadas a que una empresa se beneficie, o busque beneficiarse, de forma indebida, por ejemplo mediante pagos o favores a servidores públicos nacionales o a particulares.</p>
+      <h3>Matriz de riesgos C/ST</h3>
+      <p>La empresa debe identificar, evaluar y controlar sus riesgos de <strong>corrupción (C)</strong> y <strong>soborno transnacional (ST)</strong>, considerando sus países de operación, sectores, contratos con el Estado e intermediarios.</p>
+      <div class="callout alert"><svg class="i"><use href="#alert"/></svg><div>Los <strong>intermediarios y contratistas</strong> son una de las mayores fuentes de riesgo: la empresa responde aunque el soborno lo pague un tercero en su nombre.</div></div>`},
+    {titulo:'Elementos del programa', video:'zZDhWFCDlJE', html:`
+      <ul>
+        <li><strong>Compromiso de la alta dirección:</strong> la junta directiva o el máximo órgano social lidera y aprueba el programa.</li>
+        <li><strong>Política de cumplimiento:</strong> reglas claras contra el soborno y la corrupción.</li>
+        <li><strong>Oficial de Cumplimiento:</strong> responsable de liderar y administrar el programa.</li>
+        <li><strong>Evaluación de riesgos C/ST:</strong> matriz de riesgos actualizada.</li>
+        <li><strong>Debida diligencia:</strong> sobre contratistas, intermediarios y socios, especialmente en operaciones internacionales.</li>
+        <li><strong>Canales de denuncia:</strong> mecanismos para reportar posibles actos de corrupción, protegiendo al denunciante.</li>
+        <li><strong>Divulgación y capacitación:</strong> formación periódica a empleados y vinculados.</li>
+        <li><strong>Auditoría y mejora:</strong> verificación del funcionamiento del programa. El revisor fiscal, cuando lo haya, debe valorar el programa.</li>
+      </ul>
+      <h3>Regalos, atenciones y donaciones</h3>
+      <p>El programa debe fijar reglas sobre regalos, gastos de entretenimiento, viajes, contribuciones políticas y donaciones, que son vías frecuentes para disfrazar sobornos.</p>`},
+    {titulo:'Consecuencias del incumplimiento', video:'nZs5uODrgIQ', html:`
+      <p>Con la Ley 2195 de 2022 se fortaleció el <strong>régimen de responsabilidad administrativa de las personas jurídicas</strong>. La Superintendencia de Sociedades puede investigar y sancionar a sociedades colombianas y sucursales de sociedades extranjeras.</p>
+      <h3>Posibles sanciones</h3>
+      <ul>
+        <li>Multas.</li>
+        <li><strong>Inhabilidad para contratar con el Estado.</strong></li>
+        <li>Publicación de la sanción y otras medidas.</li>
+        <li>Parte de una multa puede destinarse a implementar o mejorar el PTEE.</li>
+      </ul>
+      <p>Además, la Superintendencia de Sociedades puede sancionar a las empresas obligadas que no implementen el PTEE conforme al Capítulo XIII.</p>
+      <div class="callout"><svg class="i"><use href="#info"/></svg><div>Un PTEE que funciona de verdad no solo evita sanciones: también genera confianza con clientes, bancos y entidades públicas.</div></div>`}
+  ],
+  evaluacion:[
+    {p:'¿Cuál es el objetivo principal del PTEE?', o:['Aumentar las ventas','Prevenir el soborno transnacional y otras prácticas corruptas','Calcular impuestos','Contratar personal'], c:1, e:'El PTEE busca prevenir el soborno transnacional y la corrupción.'},
+    {p:'¿Qué ley regula la responsabilidad administrativa de las personas jurídicas por soborno transnacional?', o:['Ley 1778 de 2016','Ley 100 de 1993','Ley 1581 de 2012','Ley 80 de 1993'], c:0, e:'La Ley 1778 de 2016 regula el soborno transnacional de personas jurídicas.'},
+    {p:'En el soborno transnacional, el beneficio se ofrece a:', o:['Un servidor público extranjero','Un cliente nacional','Un empleado propio','Un banco'], c:0, e:'El soborno transnacional involucra a un servidor público extranjero en relación con un negocio internacional.'},
+    {p:'¿En qué capítulo de la Circular Básica Jurídica de la Supersociedades está el PTEE?', o:['Capítulo X','Capítulo XIII','Capítulo I','Capítulo IV'], c:1, e:'El PTEE está en el Capítulo XIII; el SAGRILAFT está en el Capítulo X.'},
+    {p:'¿Cuál de estos es un elemento del PTEE?', o:['Canales de denuncia','Programa de puntos para clientes','Descuentos por pronto pago','Horario flexible'], c:0, e:'Los canales de denuncia permiten reportar posibles actos de corrupción.'},
+    {p:'Si un intermediario paga un soborno en nombre de la empresa:', o:['La empresa no tiene ninguna responsabilidad','La empresa puede ser responsable','Solo responde el intermediario','Es legal si fue en otro país'], c:1, e:'La empresa puede responder por los actos de sus contratistas e intermediarios; por eso se exige debida diligencia sobre ellos.'},
+    {p:'¿Cuál puede ser una sanción para una empresa por actos de corrupción según la Ley 2195 de 2022?', o:['Inhabilidad para contratar con el Estado','Reducción de impuestos','Un certificado de calidad','Ninguna'], c:0, e:'Entre las sanciones está la inhabilidad para contratar con el Estado.'},
+    {p:'¿Por qué el PTEE debe regular regalos, atenciones y donaciones?', o:['Porque son ilegales siempre','Porque pueden usarse para disfrazar sobornos','Porque lo exige el banco','No es necesario regularlos'], c:1, e:'Los regalos, viajes y donaciones son vías frecuentes para disfrazar pagos indebidos.'}
+  ]
+}
+];
+
+/* ===================== Estado y almacenamiento ===================== */
+const store = {
+  get(k, d){ try{ const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; }catch(e){ return d; } },
+  set(k, v){ try{ localStorage.setItem(k, JSON.stringify(v)); }catch(e){} }
+};
+let usuario = store.get('cyc_usuario', null);
+const keyProg = () => 'cyc_prog_' + (usuario ? usuario.nombre.toLowerCase().replace(/\s+/g,' ').trim() : 'anon');
+let progreso = usuario ? store.get(keyProg(), {}) : {};
+let pendiente = null; // acción a ejecutar después de ingresar
+let quiz = null;      // estado de la evaluación en curso
+
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const curso = id => CURSOS.find(c => c.id === id);
+const pc = id => progreso[id] || (progreso[id] = {vistos:[], nota:null, aprobado:false});
+const guardar = () => store.set(keyProg(), progreso);
+const iniciales = n => n.split(' ').filter(Boolean).slice(0,2).map(w => w[0]).join('').toUpperCase();
+const avance = c => { const p = progreso[c.id]; if(!p) return 0; const tot = c.modulos.length + 1; return Math.round(((p.vistos.length) + (p.aprobado?1:0)) / tot * 100); };
+const fechaTxt = d => new Date(d).toLocaleDateString('es-CO',{day:'numeric',month:'long',year:'numeric'});
+function codigo(nombre, id, fecha){
+  let h = 2166136261; const s = nombre + '|' + id + '|' + fecha;
+  for(let i=0;i<s.length;i++){ h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); }
+  return 'CYC-' + id.slice(0,3).toUpperCase() + '-' + (h >>> 0).toString(36).toUpperCase().padStart(7,'0');
+}
+function toast(msg){ const t = $('#toast'); t.textContent = msg; t.classList.add('show'); clearTimeout(t._h); t._h = setTimeout(() => t.classList.remove('show'), 2800); }
+
+/* ===================== Ingreso ===================== */
+function pintarUsuario(){
+  $('#userSlot').innerHTML = usuario
+    ? `<div class="user-chip"><span class="avatar">${esc(iniciales(usuario.nombre))}</span><span class="nm">${esc(usuario.nombre.split(' ')[0])}</span><button type="button" id="btnSalir">Salir</button></div>`
+    : `<button class="btn btn-mint" type="button" id="btnEntrar" style="min-height:40px;padding:8px 16px">Ingresar</button>`;
+}
+function pedirIngreso(accion){
+  if(usuario){ accion && accion(); return; }
+  pendiente = accion || null;
+  $('#loginErr').textContent = '';
+  $('#loginModal').classList.add('open');
+  setTimeout(() => $('#inNombre').focus(), 50);
+}
+function cerrarModal(){ $('#loginModal').classList.remove('open'); pendiente = null; }
+
+/* ===================== Vistas ===================== */
+const app = $('#app');
+
+function vistaInicio(){
+  const tarjetas = CURSOS.map(c => {
+    const a = avance(c), p = progreso[c.id];
+    return `<article class="course">
+      <div class="course-top" style="background:${c.color}">
+        <span class="tag">${esc(c.tag)}</span>
+        <span class="ic"><svg class="i"><use href="#${c.icono}"/></svg></span>
+        <h3>${esc(c.titulo)}</h3>
+      </div>
+      <div class="course-body">
+        <p>${esc(c.resumen)}</p>
+        <div class="meta"><span><svg class="i"><use href="#list"/></svg>${c.modulos.length} módulos</span><span><svg class="i"><use href="#clock"/></svg>${c.duracion}</span><span><svg class="i"><use href="#clip"/></svg>${c.evaluacion.length} preguntas</span></div>
+        ${usuario ? `<div><div class="status"><span>Tu avance</span><span>${a}%</span></div><div class="bar"><i style="width:${a}%"></i></div></div>` : ''}
+        ${p && p.aprobado ? `<span class="badge-ok"><svg class="i" style="width:16px;height:16px"><use href="#award"/></svg>Aprobado con ${p.nota}%</span>` : ''}
+        <a class="btn ${p && p.aprobado ? 'btn-ghost' : 'btn-primary'}" href="#curso-${c.id}">${a===0 ? 'Empezar curso' : (p && p.aprobado ? 'Ver curso y certificado' : 'Continuar')}<svg class="i"><use href="#arrowR"/></svg></a>
+      </div>
+    </article>`;
+  }).join('');
+
+  app.innerHTML = `
+  <section class="hero">
+    <div class="wrap">
+      <div>
+        <span class="eyebrow"><svg class="i" style="width:16px;height:16px"><use href="#award"/></svg>Cursos gratuitos con certificado</span>
+        <h1>Aprenda a cumplir. <em class="s">Y a proteger</em> su empresa.</h1>
+        <p class="lead">Cursos cortos sobre SARLAFT, SAGRILAFT, Régimen de Medidas Mínimas, PTEE y prevención de LA/FT/FPADM. Estudie a su ritmo, presente la evaluación y descargue su certificado.</p>
+        <div class="hero-ctas">
+          <a class="btn btn-mint" href="#cursos">Ver cursos<svg class="i"><use href="#arrowR"/></svg></a>
+          ${usuario ? `<a class="btn btn-outline-light" href="#mis-cursos">Mis cursos</a>` : `<button class="btn btn-outline-light" type="button" data-entrar>Ingresar con mi nombre</button>`}
+        </div>
+        <div class="hero-facts">
+          <span><svg class="i"><use href="#book"/></svg>${CURSOS.length} cursos</span>
+          <span><svg class="i"><use href="#clip"/></svg>Evaluación en cada curso</span>
+          <span><svg class="i"><use href="#award"/></svg>Certificado descargable</span>
+        </div>
+      </div>
+      <div class="emblem" aria-hidden="true">
+        <svg viewBox="0 0 400 420">
+          <defs>
+            <linearGradient id="gS" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3B6BF0"/><stop offset="1" stop-color="#1E4FD8"/></linearGradient>
+            <linearGradient id="gS2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2BD9A8"/><stop offset="1" stop-color="#16A37E"/></linearGradient>
+          </defs>
+          <ellipse cx="200" cy="398" rx="130" ry="14" fill="#000" opacity=".25"/>
+          <path d="M200 30 340 80v110c0 110-80 170-140 196C140 360 60 300 60 190V80z" fill="#0b2140"/>
+          <path d="M200 30 340 80v110c0 110-80 170-140 196z" fill="#0f2a52"/>
+          <path d="M200 56 316 98v92c0 92-66 142-116 165-50-23-116-73-116-165V98z" fill="url(#gS)"/>
+          <path d="M200 56 316 98v92c0 92-66 142-116 165z" fill="#2a5be6" opacity=".55"/>
+          <path d="M200 56 84 98v18l116-42 116 42V98z" fill="#fff" opacity=".18"/>
+          <circle cx="200" cy="200" r="72" fill="url(#gS2)"/>
+          <circle cx="200" cy="200" r="72" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="3" stroke-dasharray="6 7"/>
+          <path d="m165 202 24 24 48-52" fill="none" stroke="#08172d" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M120 300h160" stroke="#fff" stroke-opacity=".25" stroke-width="6" stroke-linecap="round"/>
+          <path d="M145 318h110" stroke="#fff" stroke-opacity=".18" stroke-width="6" stroke-linecap="round"/>
+        </svg>
+        <div class="float-card fc1"><span class="fc-ic" style="background:#EEF3FF;color:#1E4FD8"><svg class="i"><use href="#book"/></svg></span><span>Módulos cortos<small>Video y lectura</small></span></div>
+        <div class="float-card fc2"><span class="fc-ic" style="background:#E6F8F2;color:#0E8F6C"><svg class="i"><use href="#award"/></svg></span><span>Certificado<small>Al aprobar con ${NOTA_MINIMA}%</small></span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="cursos">
+    <div class="wrap">
+      <div class="sec-head">
+        <div><span class="kicker">Catálogo</span><h2>Cursos <em class="s">disponibles</em></h2><p>Empiece por Fundamentos si es nuevo en el tema. Cada curso termina con una evaluación.</p></div>
+      </div>
+      <div class="grid-courses">${tarjetas}</div>
+    </div>
+  </section>
+
+  <section class="band" style="background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)">
+    <div class="wrap">
+      <div class="sec-head"><div><span class="kicker">Cómo funciona</span><h2>Cuatro pasos, <em class="s">a su ritmo</em></h2></div></div>
+      <div class="steps">
+        <div class="step"><div class="n">1</div><h3>Ingrese su nombre</h3><p>Sin contraseña. El nombre es el que aparecerá en su certificado.</p></div>
+        <div class="step"><div class="n">2</div><h3>Estudie los módulos</h3><p>Videos y lecturas cortas, con ejemplos prácticos.</p></div>
+        <div class="step"><div class="n">3</div><h3>Presente la evaluación</h3><p>Necesita ${NOTA_MINIMA}% para aprobar. Puede repetirla cuantas veces quiera.</p></div>
+        <div class="step"><div class="n">4</div><h3>Descargue su certificado</h3><p>Con código único de verificación.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" style="padding-top:28px;padding-bottom:28px">
+    <div class="wrap"><p class="note" style="margin:0">El contenido de esta academia es formativo y no reemplaza la asesoría profesional ni la lectura de la norma vigente. Los videos son de fuentes externas publicadas en YouTube.</p></div>
+  </section>`;
+}
+
+function vistaCurso(id, idx){
+  const c = curso(id); if(!c){ location.hash = '#inicio'; return; }
+  if(!usuario){ vistaInicio(); pedirIngreso(() => render()); return; }
+  const p = pc(c.id);
+  if(idx == null){ idx = 0; for(let i=0;i<c.modulos.length;i++){ if(!p.vistos.includes(i)){ idx = i; break; } if(i === c.modulos.length-1) idx = i; } }
+  idx = Math.max(0, Math.min(idx, c.modulos.length-1));
+  const m = c.modulos[idx];
+  const estado = i => i===idx ? '<span class="st now">Estás aquí</span>' : (p.vistos.includes(i) ? '<span class="st ok">Visto</span>' : '<span class="st">Pendiente</span>');
+  const items = c.modulos.map((mm,i) => `<li><button type="button" class="${i===idx?'on':''} ${p.vistos.includes(i)?'done':''}" data-mod="${i}" aria-current="${i===idx?'step':'false'}"><span class="dot">${p.vistos.includes(i)?'✓':i+1}</span><span class="mt"><small>Módulo ${i+1}</small>${esc(mm.titulo)}${estado(i)}</span></button></li>`).join('')
+    + `<li class="sep">Para terminar</li><li><button type="button" class="exam ${p.aprobado?'done':''}" data-exam><span class="dot"><svg class="i" style="width:14px;height:14px"><use href="#clip"/></svg></span><span class="mt"><small>Evaluación final · ${c.evaluacion.length} preguntas</small>Presentar evaluación${p.aprobado?'<span class="st ok">Aprobada</span>':''}</span></button></li>`
+    + (p.aprobado ? `<li><button type="button" data-cert><span class="dot" style="border-color:var(--mint);color:#0E8F6C"><svg class="i" style="width:14px;height:14px"><use href="#award"/></svg></span><span class="mt"><small>Certificado</small>Ver mi certificado</span></button></li>` : '');
+  const a = avance(c);
+  const video = m.video
+    ? `<iframe src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(m.video)}?rel=0" title="${esc(m.titulo)}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe>`
+    : `<div class="video-ph"><span class="play"><svg class="i"><use href="#play"/></svg></span><strong style="color:#fff">Video del módulo</strong><span style="font-size:14px">Próximamente. Mientras tanto, continúe con la lectura.</span></div>`;
+  const ultimo = idx === c.modulos.length-1;
+
+  app.innerHTML = `
+  <div class="wrap">
+    <div class="aula">
+      <aside class="side">
+        <a class="back" href="#cursos"><svg class="i" style="width:18px;height:18px"><use href="#arrowL"/></svg>Todos los cursos</a>
+        <span class="kicker" style="margin-bottom:2px">Curso</span>
+        <h3>${esc(c.titulo)}</h3>
+        <div class="status"><span>Tu avance</span><span>${a}%</span></div>
+        <div class="bar"><i style="width:${a}%"></i></div>
+        <p class="side-hint">Contenido del curso · toque un módulo para abrirlo</p>
+        <ul class="mod-list">${items}</ul>
+      </aside>
+      <section class="content">
+        <article class="lesson">
+          <div class="lesson-head"><span class="kicker">Módulo ${idx+1} de ${c.modulos.length}</span><h2>${esc(m.titulo)}</h2></div>
+          <div class="video">${video}</div>
+          ${m.video ? `<p class="yt-link"><a href="https://www.youtube.com/watch?v=${encodeURIComponent(m.video)}" target="_blank" rel="noopener">¿No carga el video? Ábralo en YouTube</a></p>` : ''}
+          <div class="prose">${m.html}</div>
+          <div class="lesson-foot">
+            ${idx>0 ? `<button class="btn btn-ghost" type="button" data-mod="${idx-1}"><svg class="i"><use href="#arrowL"/></svg>Anterior</button>` : '<span></span>'}
+            <button class="btn btn-primary" type="button" data-next="${idx}">${ultimo ? 'Terminar e ir a la evaluación' : 'Marcar como visto y continuar'}<svg class="i"><use href="#arrowR"/></svg></button>
+          </div>
+        </article>
+      </section>
+    </div>
+  </div>`;
+  window.scrollTo({top:0});
+  app.querySelectorAll('[data-mod]').forEach(b => b.onclick = () => vistaCurso(id, +b.dataset.mod));
+  app.querySelector('[data-exam]').onclick = () => location.hash = '#evaluacion-' + id;
+  const bc = app.querySelector('[data-cert]'); if(bc) bc.onclick = () => location.hash = '#certificado-' + id;
+  app.querySelector('[data-next]').onclick = () => {
+    if(!p.vistos.includes(idx)){ p.vistos.push(idx); guardar(); }
+    if(ultimo) location.hash = '#evaluacion-' + id; else vistaCurso(id, idx+1);
+  };
+}
+
+function barajar(a){ a = a.slice(); for(let i=a.length-1;i>0;i--){ const j = Math.floor(Math.random()*(i+1)); [a[i],a[j]] = [a[j],a[i]]; } return a; }
+
+function vistaEvaluacion(id){
+  const c = curso(id); if(!c){ location.hash = '#inicio'; return; }
+  if(!usuario){ vistaInicio(); pedirIngreso(() => render()); return; }
+  if(!quiz || quiz.id !== id || quiz.fin){
+    quiz = { id, i:0, resp:[], fin:false,
+      preguntas: barajar(c.evaluacion).map(q => { const ord = barajar(q.o.map((t,k)=>({t,k}))); return {p:q.p, e:q.e, o:ord.map(x=>x.t), c:ord.findIndex(x=>x.k===q.c)}; }) };
+  }
+  pintarPregunta(c);
+}
+
+function pintarPregunta(c){
+  const q = quiz.preguntas[quiz.i], n = quiz.preguntas.length, sel = quiz.resp[quiz.i];
+  app.innerHTML = `
+  <div class="wrap" style="padding-top:30px;padding-bottom:70px">
+    <a class="back" href="#curso-${c.id}"><svg class="i" style="width:18px;height:18px"><use href="#arrowL"/></svg>Volver al curso</a>
+    <div class="quiz">
+      <span class="kicker">Evaluación final · ${esc(c.titulo)}</span>
+      <h2>Pregunta ${quiz.i+1} <em class="s">de ${n}</em></h2>
+      <div class="qprog"><span>Necesita ${NOTA_MINIMA}% para aprobar</span><span>${Math.round(quiz.i/n*100)}%</span></div>
+      <div class="bar"><i style="width:${quiz.i/n*100}%"></i></div>
+      <p class="qtext" id="qt">${esc(q.p)}</p>
+      <div class="opts" role="radiogroup" aria-labelledby="qt">
+        ${q.o.map((t,k) => `<label class="opt ${sel===k?'sel':''}"><input type="radio" name="op" value="${k}" ${sel===k?'checked':''}><span>${esc(t)}</span></label>`).join('')}
+      </div>
+      <div class="quiz-foot">
+        ${quiz.i>0 ? `<button class="btn btn-ghost" type="button" id="qPrev"><svg class="i"><use href="#arrowL"/></svg>Anterior</button>` : '<span></span>'}
+        <button class="btn btn-primary" type="button" id="qNext" ${sel==null?'disabled':''}>${quiz.i===n-1 ? 'Finalizar evaluación' : 'Siguiente'}<svg class="i"><use href="#arrowR"/></svg></button>
+      </div>
+    </div>
+  </div>`;
+  window.scrollTo({top:0});
+  app.querySelectorAll('input[name=op]').forEach(r => r.onchange = () => {
+    quiz.resp[quiz.i] = +r.value;
+    app.querySelectorAll('.opt').forEach(o => o.classList.toggle('sel', o.querySelector('input').checked));
+    $('#qNext').disabled = false;
+  });
+  const prev = $('#qPrev'); if(prev) prev.onclick = () => { quiz.i--; pintarPregunta(c); };
+  $('#qNext').onclick = () => { if(quiz.i < n-1){ quiz.i++; pintarPregunta(c); } else terminar(c); };
+}
+
+function terminar(c){
+  const n = quiz.preguntas.length;
+  const buenas = quiz.preguntas.reduce((s,q,i) => s + (quiz.resp[i]===q.c ? 1 : 0), 0);
+  const nota = Math.round(buenas/n*100);
+  const ok = nota >= NOTA_MINIMA;
+  const p = pc(c.id);
+  p.intentos = (p.intentos||0) + 1;
+  if(ok && (!p.aprobado || nota > p.nota)){
+    p.aprobado = true; p.nota = nota; p.fecha = p.fecha || new Date().toISOString();
+    p.codigo = codigo(usuario.nombre, c.id, p.fecha);
+  } else if(!p.aprobado){ p.nota = Math.max(p.nota||0, nota); }
+  c.modulos.forEach((_,i) => { if(!p.vistos.includes(i)) p.vistos.push(i); });
+  guardar();
+  quiz.fin = true;
+  const review = quiz.preguntas.map((q,i) => {
+    const bien = quiz.resp[i]===q.c;
+    return `<div class="review-item"><b>${i+1}. ${esc(q.p)}</b><br>
+      <span class="${bien?'ok':'no'}">${bien?'✓ Correcta':'✗ Incorrecta'}</span> · Respuesta correcta: ${esc(q.o[q.c])}
+      <div class="explain">${esc(q.e)}</div></div>`;
+  }).join('');
+  app.innerHTML = `
+  <div class="wrap" style="padding-top:30px;padding-bottom:70px">
+    <a class="back" href="#curso-${c.id}"><svg class="i" style="width:18px;height:18px"><use href="#arrowL"/></svg>Volver al curso</a>
+    <div class="quiz">
+      <div class="result">
+        <span class="kicker">${esc(c.titulo)}</span>
+        <h2>${ok ? '¡Felicitaciones, <em class="s">aprobó!</em>' : 'Aún no alcanza <em class="s">el puntaje</em>'}</h2>
+        <div class="score" style="--p:${nota};--c:${ok?'var(--mint)':'var(--warn)'}"><span>${nota}%</span></div>
+        <p style="color:var(--muted);margin:0 0 20px">${buenas} de ${n} respuestas correctas. ${ok ? 'Ya puede descargar su certificado.' : `Necesita ${NOTA_MINIMA}%. Repase las explicaciones e inténtelo de nuevo.`}</p>
+        <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap">
+          ${ok ? `<a class="btn btn-primary" href="#certificado-${c.id}"><svg class="i"><use href="#award"/></svg>Ver mi certificado</a>` : ''}
+          <button class="btn ${ok?'btn-ghost':'btn-primary'}" type="button" id="retry"><svg class="i"><use href="#redo"/></svg>Repetir evaluación</button>
+          <a class="btn btn-ghost" href="#cursos">Ir a otros cursos</a>
+        </div>
+      </div>
+      <div class="review"><h3 style="color:var(--navy);font-size:20px">Revise sus respuestas</h3>${review}</div>
+    </div>
+  </div>`;
+  window.scrollTo({top:0});
+  $('#retry').onclick = () => { quiz = null; vistaEvaluacion(c.id); };
+}
+
+/* ===================== Certificado ===================== */
+function dibujarCertificado(cv, c, p){
+  const W = 1600, H = 1130; cv.width = W; cv.height = H;
+  const x = cv.getContext('2d');
+  x.fillStyle = '#ffffff'; x.fillRect(0,0,W,H);
+  // marco
+  x.fillStyle = '#08172d'; x.fillRect(0,0,W,24); x.fillRect(0,H-24,W,24); x.fillRect(0,0,24,H); x.fillRect(W-24,0,24,H);
+  x.strokeStyle = '#22C59A'; x.lineWidth = 3; x.strokeRect(54,54,W-108,H-108);
+  x.strokeStyle = '#E2E8F2'; x.lineWidth = 1.5; x.strokeRect(70,70,W-140,H-140);
+  // franja lateral decorativa
+  const g = x.createLinearGradient(0,0,0,H); g.addColorStop(0,'#1E4FD8'); g.addColorStop(1,'#22C59A');
+  x.fillStyle = g; x.fillRect(70,70,18,H-140);
+  x.textAlign = 'center';
+  // encabezado
+  x.fillStyle = '#1E4FD8'; x.font = '700 26px Manrope, sans-serif';
+  x.fillText('ACADEMIA DE CUMPLIMIENTO', W/2, 170);
+  x.fillStyle = '#5A6A82'; x.font = '500 24px Manrope, sans-serif';
+  x.fillText(EMPRESA, W/2, 208);
+  x.fillStyle = '#08172d'; x.font = 'italic 92px "Instrument Serif", Georgia, serif';
+  x.fillText('Certificado de aprobación', W/2, 330);
+  x.fillStyle = '#5A6A82'; x.font = '500 28px Manrope, sans-serif';
+  x.fillText('Se certifica que', W/2, 410);
+  // nombre
+  let fs = 72; x.font = `800 ${fs}px Manrope, sans-serif`;
+  while(x.measureText(usuario.nombre).width > W-360 && fs > 40){ fs -= 2; x.font = `800 ${fs}px Manrope, sans-serif`; }
+  x.fillStyle = '#08172d'; x.fillText(usuario.nombre, W/2, 500);
+  x.strokeStyle = '#22C59A'; x.lineWidth = 3; x.beginPath(); x.moveTo(W/2-360,530); x.lineTo(W/2+360,530); x.stroke();
+  let y = 590;
+  if(usuario.empresa){ x.fillStyle = '#5A6A82'; x.font = '500 26px Manrope, sans-serif'; x.fillText(usuario.empresa, W/2, 575); y = 635; }
+  x.fillStyle = '#33425B'; x.font = '500 28px Manrope, sans-serif';
+  x.fillText('aprobó satisfactoriamente el curso', W/2, y);
+  // curso (con salto de línea si es largo)
+  x.fillStyle = '#1E4FD8'; x.font = '800 46px Manrope, sans-serif';
+  const palabras = c.titulo.split(' '); let lineas = [], l = '';
+  palabras.forEach(w => { const t = l ? l+' '+w : w; if(x.measureText(t).width > W-400){ lineas.push(l); l = w; } else l = t; }); lineas.push(l);
+  lineas.forEach((ln,i) => x.fillText(ln, W/2, y + 70 + i*56));
+  y += 70 + (lineas.length-1)*56;
+  x.fillStyle = '#33425B'; x.font = '500 26px Manrope, sans-serif';
+  x.fillText(`con una calificación de ${p.nota}% · ${fechaTxt(p.fecha)}`, W/2, y + 60);
+  // sello
+  const sx = W-300, sy = H-250;
+  x.beginPath(); x.arc(sx,sy,92,0,Math.PI*2); x.fillStyle = '#22C59A'; x.fill();
+  x.beginPath(); x.arc(sx,sy,76,0,Math.PI*2); x.strokeStyle = '#ffffff'; x.setLineDash([6,7]); x.lineWidth = 3; x.stroke(); x.setLineDash([]);
+  x.strokeStyle = '#08172d'; x.lineWidth = 14; x.lineCap = 'round'; x.lineJoin = 'round';
+  x.beginPath(); x.moveTo(sx-34,sy+2); x.lineTo(sx-8,sy+28); x.lineTo(sx+38,sy-26); x.stroke();
+  // firma
+  x.strokeStyle = '#08172d'; x.lineWidth = 2; x.beginPath(); x.moveTo(230,H-210); x.lineTo(620,H-210); x.stroke();
+  x.textAlign = 'center'; x.fillStyle = '#08172d'; x.font = '700 24px Manrope, sans-serif'; x.fillText(EMPRESA, 425, H-175);
+  x.fillStyle = '#5A6A82'; x.font = '500 20px Manrope, sans-serif'; x.fillText('Academia de Cumplimiento', 425, H-145);
+  // código
+  x.textAlign = 'center'; x.fillStyle = '#5A6A82'; x.font = '500 20px Manrope, sans-serif';
+  x.fillText('Código de verificación: ' + p.codigo, W/2, H-110);
+}
+
+function vistaCertificado(id){
+  const c = curso(id); if(!c){ location.hash = '#inicio'; return; }
+  if(!usuario){ vistaInicio(); pedirIngreso(() => render()); return; }
+  const p = pc(id);
+  if(!p.aprobado){
+    app.innerHTML = `<div class="wrap" style="padding-top:40px;padding-bottom:80px"><div class="panel" style="max-width:640px"><h2 style="color:var(--navy);font-size:26px">Aún no tiene este certificado</h2><p style="color:var(--muted)">Apruebe la evaluación de <strong>${esc(c.titulo)}</strong> con ${NOTA_MINIMA}% o más para obtenerlo.</p><a class="btn btn-primary" href="#evaluacion-${id}">Presentar evaluación</a></div></div>`;
+    return;
+  }
+  app.innerHTML = `
+  <div class="wrap" style="padding-top:30px;padding-bottom:70px">
+    <a class="back" href="#mis-cursos"><svg class="i" style="width:18px;height:18px"><use href="#arrowL"/></svg>Mis cursos</a>
+    <div class="cert-wrap">
+      <span class="kicker">Certificado</span>
+      <h2 style="color:var(--navy);font-size:clamp(26px,3vw,34px)">${esc(c.titulo)}</h2>
+      <div class="cert-actions">
+        <button class="btn btn-primary" type="button" id="dl"><svg class="i"><use href="#download"/></svg>Descargar imagen (PNG)</button>
+        <button class="btn btn-ghost" type="button" id="pr"><svg class="i"><use href="#printer"/></svg>Imprimir o guardar PDF</button>
+      </div>
+      <div id="certPrint"><canvas id="cv" role="img" aria-label="Certificado de ${esc(usuario.nombre)} en ${esc(c.titulo)}"></canvas></div>
+      <p class="note">Si su nombre está mal escrito, use "Salir" e ingrese de nuevo con el nombre correcto. Necesitará presentar la evaluación otra vez.</p>
+    </div>
+  </div>`;
+  window.scrollTo({top:0});
+  const cv = $('#cv');
+  const draw = () => dibujarCertificado(cv, c, p);
+  (document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve()).then(draw);
+  draw();
+  $('#dl').onclick = () => {
+    try{
+      const a = document.createElement('a');
+      a.download = `Certificado - ${c.titulo} - ${usuario.nombre}.png`;
+      a.href = cv.toDataURL('image/png'); document.body.appendChild(a); a.click(); a.remove();
+    }catch(e){ toast('No se pudo descargar aquí. Abra la página en el navegador.'); }
+  };
+  $('#pr').onclick = () => { try{ window.print(); }catch(e){ toast('La impresión no está disponible en esta vista.'); } };
+}
+
+function vistaMisCursos(){
+  if(!usuario){ vistaInicio(); pedirIngreso(() => render()); return; }
+  const filas = CURSOS.map(c => {
+    const p = progreso[c.id], a = avance(c);
+    return `<div class="row">
+      <div style="flex:1 1 260px"><h3>${esc(c.titulo)}</h3><small>${p && p.aprobado ? `Aprobado con ${p.nota}% · ${fechaTxt(p.fecha)} · ${esc(p.codigo)}` : (a ? `Avance ${a}%` + (p && p.intentos ? ` · Mejor nota ${p.nota}%` : '') : 'Sin empezar')}</small>
+        <div class="bar" style="margin-top:8px;max-width:360px"><i style="width:${a}%"></i></div></div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        ${p && p.aprobado ? `<a class="btn btn-primary" href="#certificado-${c.id}"><svg class="i"><use href="#award"/></svg>Certificado</a>` : ''}
+        <a class="btn btn-ghost" href="#curso-${c.id}">${a ? 'Abrir curso' : 'Empezar'}</a>
+      </div></div>`;
+  }).join('');
+  const aprob = CURSOS.filter(c => progreso[c.id] && progreso[c.id].aprobado).length;
+  app.innerHTML = `
+  <div class="wrap" style="padding-top:36px;padding-bottom:80px">
+    <span class="kicker">Mi perfil</span>
+    <h2 style="color:var(--navy);font-size:clamp(28px,3.4vw,40px);margin-bottom:6px">Hola, <em class="s">${esc(usuario.nombre.split(' ')[0])}</em></h2>
+    <p style="color:var(--muted);margin:0 0 24px">${aprob} de ${CURSOS.length} cursos aprobados${usuario.empresa ? ' · ' + esc(usuario.empresa) : ''}</p>
+    <div class="panel">${filas}</div>
+    <p class="note">Su avance se guarda en este navegador. Si cambia de computador o de navegador, deberá empezar de nuevo.</p>
+  </div>`;
+  window.scrollTo({top:0});
+}
+
+/* ===================== Router ===================== */
+function render(){
+  pintarUsuario();
+  const h = location.hash.replace('#','') || 'inicio';
+  let m;
+  if((m = h.match(/^curso-(.+)$/))) vistaCurso(m[1]);
+  else if((m = h.match(/^evaluacion-(.+)$/))) vistaEvaluacion(m[1]);
+  else if((m = h.match(/^certificado-(.+)$/))) vistaCertificado(m[1]);
+  else if(h === 'mis-cursos') vistaMisCursos();
+  else {
+    vistaInicio();
+    if(h === 'cursos'){ const el = document.getElementById('cursos'); if(el) el.scrollIntoView(); }
+    else window.scrollTo({top:0});
+  }
+}
+
+document.addEventListener('click', e => {
+  if(e.target.closest('#btnEntrar') || e.target.closest('[data-entrar]')) pedirIngreso(() => render());
+  if(e.target.closest('#btnSalir')){
+    usuario = null; progreso = {}; store.set('cyc_usuario', null); quiz = null;
+    location.hash = '#inicio'; render(); toast('Sesión cerrada');
+  }
+  if(e.target === $('#loginModal')) cerrarModal();
+});
+$('#loginCancel').onclick = cerrarModal;
+document.addEventListener('keydown', e => { if(e.key === 'Escape' && $('#loginModal').classList.contains('open')) cerrarModal(); });
+$('#loginForm').onsubmit = e => {
+  e.preventDefault();
+  const nombre = $('#inNombre').value.replace(/\s+/g,' ').trim();
+  const empresa = $('#inEmpresa').value.replace(/\s+/g,' ').trim();
+  if(nombre.length < 5 || nombre.split(' ').length < 2){ $('#loginErr').textContent = 'Escriba su nombre y apellido.'; return; }
+  usuario = {nombre, empresa};
+  store.set('cyc_usuario', usuario);
+  progreso = store.get(keyProg(), {});
+  const acc = pendiente; $('#loginModal').classList.remove('open'); pendiente = null;
+  toast('Bienvenido(a), ' + nombre.split(' ')[0]);
+  if(acc) acc(); else render();
+};
+
+window.addEventListener('hashchange', render);
+$('#yr').textContent = new Date().getFullYear();
+render();
+}
+</script>
+</body>
+</html>
