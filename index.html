@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Academia de Cumplimiento | Cumplimiento & Consultoría S.A.S.</title>
-<meta name="description" content="Cursos gratuitos con evaluación y certificado sobre SARLAFT, SAGRILAFT, Régimen de Medidas Mínimas, PTEE y prevención de LA/FT/FPADM. Cumplimiento & Consultoría S.A.S.">
+<meta name="description" content="Cursos con evaluación y certificado sobre SARLAFT, SAGRILAFT, Régimen de Medidas Mínimas, PTEE y prevención de LA/FT/FPADM. Cumplimiento & Consultoría S.A.S.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
@@ -193,8 +193,8 @@ footer a{color:#C9D6EE}
 .modal-box h2{font-size:26px;color:var(--navy);margin-bottom:6px}
 .modal-box p{color:var(--muted);margin:0 0 20px;font-size:15px}
 label{display:block;font-weight:700;font-size:14px;margin:14px 0 6px;color:var(--navy)}
-input[type=text]{width:100%;font:inherit;font-size:16px;padding:13px 14px;border-radius:12px;border:1.5px solid var(--line);background:#fff;color:var(--ink)}
-input[type=text]:focus{border-color:var(--blue)}
+input[type=text],select{width:100%;font:inherit;font-size:16px;padding:13px 14px;border-radius:12px;border:1.5px solid var(--line);background:#fff;color:var(--ink)}
+input[type=text]:focus,select:focus{border-color:var(--blue)}
 .err{color:var(--danger);font-size:14px;font-weight:600;min-height:20px;margin-top:6px}
 .modal-actions{display:flex;gap:10px;justify-content:flex-end;margin-top:18px;flex-wrap:wrap}
 .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(120px);background:var(--navy);color:#fff;padding:14px 20px;border-radius:12px;font-weight:600;z-index:120;transition:transform .3s;box-shadow:var(--shadow);max-width:90vw}
@@ -235,6 +235,7 @@ input[type=text]:focus{border-color:var(--blue)}
 .mod-list .exam{background:#F6F8FC}
 .yt-link{margin:10px 28px 0;font-size:14px;font-weight:600}
 @media (max-width:600px){.yt-link{margin-left:18px;margin-right:18px}}
+select{appearance:auto;min-height:48px}
 </style>
 </head>
 <body>
@@ -291,12 +292,33 @@ input[type=text]:focus{border-color:var(--blue)}
 <!-- Modal de ingreso -->
 <div class="modal" id="loginModal" role="dialog" aria-modal="true" aria-labelledby="loginTitle">
   <form class="modal-box" id="loginForm" novalidate>
-    <h2 id="loginTitle">Ingresa a la Academia</h2>
-    <p>Escribe tu nombre tal como quieres que aparezca en tus certificados. Es gratis y no necesitas contraseña.</p>
+    <h2 id="loginTitle">Ingrese a la Academia</h2>
+    <p>Ingrese sus datos tal como quiere que aparezcan en sus certificados.</p>
     <label for="inNombre">Nombre completo</label>
     <input type="text" id="inNombre" autocomplete="name" placeholder="Ej: María Fernanda Gómez" maxlength="70">
-    <label for="inEmpresa">Empresa (opcional)</label>
-    <input type="text" id="inEmpresa" autocomplete="organization" placeholder="Ej: Servicios del Caribe S.A.S." maxlength="80">
+    <label for="inCedula">Número de cédula</label>
+    <input type="text" id="inCedula" inputmode="numeric" autocomplete="off" placeholder="Ej: 1045678912" maxlength="16">
+    <label for="inEmpresa">Empresa</label>
+    <select id="inEmpresa">
+      <option value="">Seleccione su empresa</option>
+      <option>AB GROUP COLOMBIA SAS</option>
+      <option>BARCO MAR S.A.S.</option>
+      <option>CAMIN CARGO CONTROL COLOMBIA S.A.S.</option>
+      <option>CARGO MARINE INSPECTORS S.A.S</option>
+      <option>CARIBBEAN BUNKERS S.A.S.</option>
+      <option>EQUIPOS VCR S.A.S.</option>
+      <option>INVERSARA S.A.S.</option>
+      <option>INVERSIONES FUENTES GOMEZ S.A.S.</option>
+      <option>LOGISPORC S.A.S</option>
+      <option>MONTACARGAS FELIX M. CABALLERO SAS</option>
+      <option>P&amp;P INSPECTORES S.A.S.</option>
+      <option>SAYBOLT DE COLOMBIA SAS</option>
+      <option>SERVIPORMAC S.A.S</option>
+      <option>SERVISHIP SUPPLIER S.A.S.</option>
+      <option>SMARTSHIP MARINE &amp; CARGO SURVEYORS SAS</option>
+      <option>REGICAR S.A.S.</option>
+      <option>TRADESHIPPING COLOMBIA S.A.S.</option>
+    </select>
     <div class="err" id="loginErr" aria-live="polite"></div>
     <div class="modal-actions">
       <button type="button" class="btn btn-ghost" id="loginCancel">Cancelar</button>
@@ -608,7 +630,8 @@ const store = {
   set(k, v){ try{ localStorage.setItem(k, JSON.stringify(v)); }catch(e){} }
 };
 let usuario = store.get('cyc_usuario', null);
-const keyProg = () => 'cyc_prog_' + (usuario ? usuario.nombre.toLowerCase().replace(/\s+/g,' ').trim() : 'anon');
+if(usuario && !usuario.cedula) usuario = null; // datos de la versión anterior: pedir ingreso de nuevo
+const keyProg = () => 'cyc_prog_' + (usuario ? usuario.cedula : 'anon');
 let progreso = usuario ? store.get(keyProg(), {}) : {};
 let pendiente = null; // acción a ejecutar después de ingresar
 let quiz = null;      // estado de la evaluación en curso
@@ -669,12 +692,11 @@ function vistaInicio(){
   <section class="hero">
     <div class="wrap">
       <div>
-        <span class="eyebrow"><svg class="i" style="width:16px;height:16px"><use href="#award"/></svg>Cursos gratuitos con certificado</span>
         <h1>Aprenda a cumplir. <em class="s">Y a proteger</em> su empresa.</h1>
         <p class="lead">Cursos cortos sobre SARLAFT, SAGRILAFT, Régimen de Medidas Mínimas, PTEE y prevención de LA/FT/FPADM. Estudie a su ritmo, presente la evaluación y descargue su certificado.</p>
         <div class="hero-ctas">
           <a class="btn btn-mint" href="#cursos">Ver cursos<svg class="i"><use href="#arrowR"/></svg></a>
-          ${usuario ? `<a class="btn btn-outline-light" href="#mis-cursos">Mis cursos</a>` : `<button class="btn btn-outline-light" type="button" data-entrar>Ingresar con mi nombre</button>`}
+          ${usuario ? `<a class="btn btn-outline-light" href="#mis-cursos">Mis cursos</a>` : `<button class="btn btn-outline-light" type="button" data-entrar>Ingresar</button>`}
         </div>
         <div class="hero-facts">
           <span><svg class="i"><use href="#book"/></svg>${CURSOS.length} cursos</span>
@@ -719,7 +741,7 @@ function vistaInicio(){
     <div class="wrap">
       <div class="sec-head"><div><span class="kicker">Cómo funciona</span><h2>Cuatro pasos, <em class="s">a su ritmo</em></h2></div></div>
       <div class="steps">
-        <div class="step"><div class="n">1</div><h3>Ingrese su nombre</h3><p>Sin contraseña. El nombre es el que aparecerá en su certificado.</p></div>
+        <div class="step"><div class="n">1</div><h3>Ingrese sus datos</h3><p>Nombre, cédula y empresa. Así aparecerán en su certificado.</p></div>
         <div class="step"><div class="n">2</div><h3>Estudie los módulos</h3><p>Videos y lecturas cortas, con ejemplos prácticos.</p></div>
         <div class="step"><div class="n">3</div><h3>Presente la evaluación</h3><p>Necesita ${NOTA_MINIMA}% para aprobar. Puede repetirla cuantas veces quiera.</p></div>
         <div class="step"><div class="n">4</div><h3>Descargue su certificado</h3><p>Con código único de verificación.</p></div>
@@ -836,7 +858,7 @@ function terminar(c){
   p.intentos = (p.intentos||0) + 1;
   if(ok && (!p.aprobado || nota > p.nota)){
     p.aprobado = true; p.nota = nota; p.fecha = p.fecha || new Date().toISOString();
-    p.codigo = codigo(usuario.nombre, c.id, p.fecha);
+    p.codigo = codigo(usuario.cedula, c.id, p.fecha);
   } else if(!p.aprobado){ p.nota = Math.max(p.nota||0, nota); }
   c.modulos.forEach((_,i) => { if(!p.vistos.includes(i)) p.vistos.push(i); });
   guardar();
@@ -897,7 +919,7 @@ function dibujarCertificado(cv, c, p){
   x.fillStyle = '#08172d'; x.fillText(usuario.nombre, W/2, 500);
   x.strokeStyle = '#22C59A'; x.lineWidth = 3; x.beginPath(); x.moveTo(W/2-360,530); x.lineTo(W/2+360,530); x.stroke();
   let y = 590;
-  if(usuario.empresa){ x.fillStyle = '#5A6A82'; x.font = '500 26px Manrope, sans-serif'; x.fillText(usuario.empresa, W/2, 575); y = 635; }
+  x.fillStyle = '#5A6A82'; x.font = '500 26px Manrope, sans-serif'; x.fillText('C.C. ' + Number(usuario.cedula).toLocaleString('es-CO') + (usuario.empresa ? '  ·  ' + usuario.empresa : ''), W/2, 575); y = 635;
   x.fillStyle = '#33425B'; x.font = '500 28px Manrope, sans-serif';
   x.fillText('aprobó satisfactoriamente el curso', W/2, y);
   // curso (con salto de línea si es largo)
@@ -942,7 +964,7 @@ function vistaCertificado(id){
         <button class="btn btn-ghost" type="button" id="pr"><svg class="i"><use href="#printer"/></svg>Imprimir o guardar PDF</button>
       </div>
       <div id="certPrint"><canvas id="cv" role="img" aria-label="Certificado de ${esc(usuario.nombre)} en ${esc(c.titulo)}"></canvas></div>
-      <p class="note">Si su nombre está mal escrito, use "Salir" e ingrese de nuevo con el nombre correcto. Necesitará presentar la evaluación otra vez.</p>
+      <p class="note">Si su nombre está mal escrito, use "Salir" e ingrese de nuevo con el nombre correcto y el mismo número de cédula. Su certificado se actualizará.</p>
     </div>
   </div>`;
   window.scrollTo({top:0});
@@ -977,7 +999,7 @@ function vistaMisCursos(){
   <div class="wrap" style="padding-top:36px;padding-bottom:80px">
     <span class="kicker">Mi perfil</span>
     <h2 style="color:var(--navy);font-size:clamp(28px,3.4vw,40px);margin-bottom:6px">Hola, <em class="s">${esc(usuario.nombre.split(' ')[0])}</em></h2>
-    <p style="color:var(--muted);margin:0 0 24px">${aprob} de ${CURSOS.length} cursos aprobados${usuario.empresa ? ' · ' + esc(usuario.empresa) : ''}</p>
+    <p style="color:var(--muted);margin:0 0 24px">${aprob} de ${CURSOS.length} cursos aprobados${' · C.C. ' + esc(usuario.cedula)}${usuario.empresa ? ' · ' + esc(usuario.empresa) : ''}</p>
     <div class="panel">${filas}</div>
     <p class="note">Su avance se guarda en este navegador. Si cambia de computador o de navegador, deberá empezar de nuevo.</p>
   </div>`;
@@ -1013,9 +1035,12 @@ document.addEventListener('keydown', e => { if(e.key === 'Escape' && $('#loginMo
 $('#loginForm').onsubmit = e => {
   e.preventDefault();
   const nombre = $('#inNombre').value.replace(/\s+/g,' ').trim();
-  const empresa = $('#inEmpresa').value.replace(/\s+/g,' ').trim();
+  const empresa = $('#inEmpresa').value;
+  const cedula = $('#inCedula').value.replace(/[^0-9]/g,'');
   if(nombre.length < 5 || nombre.split(' ').length < 2){ $('#loginErr').textContent = 'Escriba su nombre y apellido.'; return; }
-  usuario = {nombre, empresa};
+  if(cedula.length < 5 || cedula.length > 11){ $('#loginErr').textContent = 'Escriba un número de cédula válido, solo números.'; return; }
+  if(!empresa){ $('#loginErr').textContent = 'Seleccione su empresa.'; return; }
+  usuario = {nombre, cedula, empresa};
   store.set('cyc_usuario', usuario);
   progreso = store.get(keyProg(), {});
   const acc = pendiente; $('#loginModal').classList.remove('open'); pendiente = null;
