@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Academia de Cumplimiento | Cumplimiento & Consultoría S.A.S.</title>
-<meta name="description" content="Cursos con evaluación y certificado sobre SARLAFT, SAGRILAFT, Régimen de Medidas Mínimas, PTEE y prevención de LA/FT/FPADM. Cumplimiento & Consultoría S.A.S.">
+<meta name="description" content="Cursos con evaluación y certificado sobre SARLAFT, RMS y PTEE de la Supertransporte, SAGRILAFT, Régimen de Medidas Mínimas y prevención de LA/FT/FPADM. Cumplimiento & Consultoría S.A.S.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
@@ -236,6 +236,9 @@ input[type=text]:focus,select:focus{border-color:var(--blue)}
 .yt-link{margin:10px 28px 0;font-size:14px;font-weight:600}
 @media (max-width:600px){.yt-link{margin-left:18px;margin-right:18px}}
 select{appearance:auto;min-height:48px}
+.grupo{margin-bottom:44px}
+.grupo-t{font-size:22px;color:var(--navy);margin:0 0 4px}
+.grupo-d{color:var(--muted);margin:0 0 18px;font-size:15px}
 </style>
 </head>
 <body>
@@ -339,11 +342,227 @@ select{appearance:auto;min-height:48px}
    - Puntaje mínimo para aprobar: NOTA_MINIMA (en porcentaje).
    ===================================================================== */
 const NOTA_MINIMA = 80;
+const GRUPOS = [
+  {id:'transporte', t:'Sector transporte y portuario · Supertransporte', d:'Para empresas de transporte y operadores portuarios vigilados por la Superintendencia de Transporte.'},
+  {id:'base', t:'Curso base', d:'Recomendado para empezar si es nuevo en el tema.'},
+  {id:'otros', t:'Otras superintendencias', d:'Sistemas exigidos por la Superfinanciera y la Supersociedades.'}
+];
 const EMPRESA = 'Cumplimiento & Consultoría S.A.S.';
 
 const CURSOS = [
 {
-  id:'fundamentos', titulo:'Fundamentos de LA/FT/FPADM', tag:'Curso base', icono:'globe',
+  id:'sarlaft-st', grupo:'transporte', titulo:'SARLAFT · Supertransporte', tag:'Sector transporte y portuario', icono:'shield',
+  color:'linear-gradient(135deg,#08172d,#0B6E8C)', duracion:'60 min',
+  resumen:'El SARLAFT que exige la Superintendencia de Transporte: quién está obligado, elementos, Oficial de Cumplimiento, riesgos de la operación portuaria y de carga, y reportes.',
+  modulos:[
+    {titulo:'Marco normativo y sujetos obligados', video:'smOw8-b0BKE', html:`
+      <p>La Superintendencia de Transporte regula el <strong>SARLAFT</strong> (Sistema de Administración de Riesgos de LA/FT/FPADM) en el <strong>Título V, Capítulo 6 de la Circular Única de Infraestructura y Transporte</strong>.</p>
+      <h3>Normas clave</h3>
+      <ul>
+        <li><strong>Resolución 2328 de 2025:</strong> adoptó el SARLAFT en el sector y reemplazó el antiguo SIPLAFT.</li>
+        <li><strong>Resolución 16615 de 2025:</strong> ajustó el ámbito de aplicación y fijó el 6 de mayo de 2026 como fecha máxima de implementación.</li>
+        <li><strong>Resolución 4607 de 2026:</strong> fijó el umbral en UVB, creó el <strong>Régimen de Medidas Simplificadas (RMS)</strong> y reforzó los requisitos del Oficial de Cumplimiento.</li>
+        <li><strong>Circular Externa 20265330000054 de 2026:</strong> política de supervisión del SARLAFT y del RMS.</li>
+      </ul>
+      <h3>¿Quiénes están obligados?</h3>
+      <p>Los sujetos de inspección, vigilancia y control de la Supertransporte (artículo 4.1.1 de la Circular Única): empresas de transporte en sus distintas modalidades, concesiones e infraestructura, y los <strong>operadores portuarios marítimos y fluviales</strong> inscritos y registrados ante la Superintendencia, entre otros.</p>
+      <h3>¿SARLAFT completo o RMS?</h3>
+      <p>Depende de los <strong>ingresos totales al 31 de diciembre del año anterior</strong>, convertidos a UVB:</p>
+      <ul>
+        <li><strong>142.206,50 UVB o más:</strong> SARLAFT completo.</li>
+        <li><strong>Menos de 142.206,50 UVB:</strong> Régimen de Medidas Simplificadas (tiene su propio curso).</li>
+      </ul>
+      <div class="callout alert"><svg class="i"><use href="#alert"/></svg><div>La implementación es obligatoria desde el <strong>6 de mayo de 2026</strong> para quienes ya estaban habilitados o registrados. Los nuevos vigilados tienen seis meses desde su habilitación o registro.</div></div>`},
+    {titulo:'Elementos del SARLAFT y Oficial de Cumplimiento', video:'HOdjU3BVVTA', html:`
+      <h3>Elementos del SARLAFT completo</h3>
+      <ul>
+        <li><strong>Política</strong> de administración del riesgo LA/FT/FPADM.</li>
+        <li><strong>Manual de procedimientos</strong> y <strong>código de ética y conducta</strong> del SARLAFT.</li>
+        <li><strong>Metodología</strong> para identificar y evaluar los riesgos, y <strong>matriz de riesgos</strong>.</li>
+        <li><strong>Oficial de Cumplimiento principal y suplente</strong>, nombrados por acta del máximo órgano social o de la junta directiva.</li>
+        <li><strong>Debida diligencia</strong> sobre las contrapartes, e <strong>intensificada</strong> cuando el riesgo es mayor.</li>
+        <li><strong>Capacitación</strong> a colaboradores y partes interesadas.</li>
+        <li><strong>Auditoría</strong> del sistema, presentada al máximo órgano social.</li>
+        <li><strong>Reportes</strong> a la UIAF.</li>
+      </ul>
+      <h3>Requisitos del Oficial de Cumplimiento</h3>
+      <ul>
+        <li>Estar domiciliado en Colombia.</li>
+        <li>Diplomado de al menos 90 horas o posgrado en gestión del riesgo LA/FT/FPADM, y al menos seis meses de experiencia.</li>
+        <li>Haber realizado el curso virtual de la UIAF.</li>
+        <li><strong>Certificación de idoneidad</strong> expedida por un organismo acreditado por el ONAC bajo la norma ISO/IEC 17024, renovada cada dos años.</li>
+        <li>No pertenecer a la administración, a los órganos sociales ni a la revisoría fiscal.</li>
+        <li>Puede ser Oficial de Cumplimiento de hasta diez empresas obligadas, y su designación se registra en VIGIA 2.</li>
+      </ul>
+      <div class="callout"><svg class="i"><use href="#info"/></svg><div>El SARLAFT no es solo del Oficial de Cumplimiento: <strong>todos los colaboradores</strong> deben cumplir sus políticas y procedimientos, según sus funciones.</div></div>`},
+    {titulo:'Riesgos en la operación portuaria y de carga', video:'uIIS6O695kw', html:`
+      <p>Los puertos y el transporte de carga son puntos clave del comercio exterior, y por eso las organizaciones criminales buscan usarlos.</p>
+      <h3>Riesgos típicos del sector</h3>
+      <ul>
+        <li><strong>Contaminación de carga:</strong> esconder droga u otros ilícitos en contenedores, mercancías o vehículos.</li>
+        <li><strong>Contrabando y lavado basado en el comercio:</strong> mercancías sobrefacturadas o subfacturadas para mover dinero ilícito.</li>
+        <li><strong>Pagos de terceros</strong> sin relación con el negocio, o desde el exterior sin justificación.</li>
+        <li><strong>Infiltración de personal</strong> con acceso a zonas restringidas, información de manifiestos o itinerarios.</li>
+      </ul>
+      <h3>Conocimiento de las contrapartes</h3>
+      <p>La debida diligencia aplica a clientes (importadores, exportadores, agentes de carga, navieras, agencias de aduana), proveedores, propietarios de vehículos, conductores, empleados y socios. Para personas jurídicas se pide, entre otros: razón social, NIT, certificado de existencia y representación legal reciente, actividad económica, declaración de origen de fondos, accionistas y beneficiario final.</p>
+      <h3>Señales de alerta</h3>
+      <ul>
+        <li>Un proveedor pide que se le pague a una cuenta de otra persona distinta a la del contrato.</li>
+        <li>Cambios de último momento en el consignatario, el destino o la ruta, sin explicación.</li>
+        <li>Clientes nuevos con grandes volúmenes y poca trayectoria, o que se niegan a dar información.</li>
+        <li>Pagos en efectivo inusuales o fraccionados.</li>
+        <li>Carga cuyo valor declarado no corresponde con su peso, tipo o mercado.</li>
+      </ul>
+      <div class="callout alert"><svg class="i"><use href="#alert"/></svg><div>Si identifica una operación inusual: <strong>no la ignore, no investigue por su cuenta ni confronte a nadie</strong>. Infórmela al Oficial de Cumplimiento por los canales establecidos y mantenga la confidencialidad.</div></div>`},
+    {titulo:'Reportes y supervisión', video:'rae7qrkc43U', html:`
+      <h3>Reportes a la UIAF</h3>
+      <ul>
+        <li><strong>Reporte de Operaciones Sospechosas (ROS):</strong> se envía <strong>de inmediato</strong> a la UIAF por SIREL. No requiere certeza de que hubo un delito.</li>
+        <li><strong>Reporte de ausencia de operaciones sospechosas:</strong> si en el trimestre no hubo ROS, se informa dentro de los 10 días calendario siguientes al cierre del trimestre.</li>
+        <li>Los <strong>reportes objetivos</strong> se presentan según los anexos técnicos de la UIAF.</li>
+        <li>El ROS es <strong>confidencial</strong>: nunca se le informa a la persona reportada.</li>
+      </ul>
+      <h3>Supervisión de la Supertransporte</h3>
+      <p>Las empresas reportan el funcionamiento del sistema en el <strong>Módulo de Supervisión SARLAFT-RMS de VIGIA 2</strong>. Según la Circular Externa 20265330000164 de 2026, el primer reporte se presenta a más tardar el <strong>10 de abril de 2027</strong>, y después se reporta cada trimestre.</p>
+      <div class="callout"><svg class="i"><use href="#info"/></svg><div>Lo que se aplazó fue la fecha del primer reporte, <strong>no la obligación de tener el sistema funcionando</strong>, que rige desde el 6 de mayo de 2026.</div></div>
+      <h3>Consecuencias</h3>
+      <p>El incumplimiento puede dar lugar a sanciones administrativas de la Supertransporte con base en el artículo 46 de la Ley 336 de 1996 (Estatuto Nacional de Transporte), además de los riesgos legales y reputacionales.</p>`}
+  ],
+  evaluacion:[
+    {p:'¿En qué norma de la Supertransporte está regulado el SARLAFT?', o:['Título V, Capítulo 6 de la Circular Única de Infraestructura y Transporte','Capítulo X de la Circular Básica Jurídica de la Supersociedades','Estatuto Tributario','Código de Comercio'], c:0, e:'El SARLAFT del sector transporte está en el Título V, Capítulo 6 de la Circular Única de Infraestructura y Transporte.'},
+    {p:'Una empresa vigilada con ingresos totales iguales o superiores a 142.206,50 UVB debe implementar:', o:['El SARLAFT completo','El Régimen de Medidas Simplificadas','Nada, es voluntario','Solo el PTEE'], c:0, e:'Con ingresos iguales o superiores a 142.206,50 UVB aplica el SARLAFT completo; por debajo, el RMS.'},
+    {p:'¿Qué certificación debe tener el Oficial de Cumplimiento del SARLAFT en el sector transporte?', o:['Certificación de idoneidad de un organismo acreditado por el ONAC bajo ISO/IEC 17024','Ninguna','Una carta del representante legal','Un certificado de la DIAN'], c:0, e:'La Resolución 4607 de 2026 exige certificación de idoneidad ISO/IEC 17024 de un organismo acreditado por el ONAC, renovada cada dos años.'},
+    {p:'Un proveedor pide que el pago de sus servicios se haga a la cuenta de una persona diferente a la registrada en el contrato. ¿Qué debe hacer?', o:['Pagar de inmediato porque es conocido','Reportar la situación y pedir las verificaciones antes de continuar','Pagar en efectivo','Cambiar la cuenta sin decirle a nadie'], c:1, e:'Es una señal de alerta: debe reportarse y verificarse antes de realizar el pago.'},
+    {p:'¿Qué es la contaminación de carga?', o:['Derramar combustible en el puerto','Esconder droga u otros ilícitos en contenedores, mercancías o vehículos','Mezclar carga de dos clientes','Un error en el manifiesto'], c:1, e:'La contaminación de carga es el uso de la carga lícita para ocultar sustancias o bienes ilícitos.'},
+    {p:'Usted detecta una operación inusual de un cliente. ¿Qué debe hacer?', o:['Investigar por su cuenta y confrontar al cliente','Comentarla con sus compañeros','Informarla al Oficial de Cumplimiento por los canales establecidos y mantener la confidencialidad','Ignorarla si no es de su área'], c:2, e:'Las operaciones inusuales se informan al Oficial de Cumplimiento; nunca se confronta al involucrado ni se divulga.'},
+    {p:'¿Cuándo se envía un Reporte de Operación Sospechosa (ROS) a la UIAF?', o:['De inmediato, por SIREL','Una vez al año','Solo si hay certeza del delito','Cuando el cliente lo autorice'], c:0, e:'El ROS se envía de inmediato por SIREL y no requiere certeza del delito.'},
+    {p:'¿Quiénes deben cumplir las políticas y procedimientos del SARLAFT?', o:['Solo el Oficial de Cumplimiento','Solo el área financiera','Todos los colaboradores, según sus funciones','Solo el representante legal'], c:2, e:'El SARLAFT es responsabilidad de todos los colaboradores, de acuerdo con sus funciones.'}
+  ]
+},
+{
+  id:'rms-st', grupo:'transporte', titulo:'Régimen de Medidas Simplificadas (RMS) · Supertransporte', tag:'Sector transporte y portuario', icono:'clip',
+  color:'linear-gradient(135deg,#0B6E8C,#22C59A)', duracion:'35 min',
+  resumen:'Las obligaciones de prevención LA/FT/FPADM para las empresas vigiladas por la Supertransporte que están por debajo del umbral del SARLAFT completo.',
+  modulos:[
+    {titulo:'Qué es el RMS y a quién aplica', video:'', html:`
+      <p>El <strong>Régimen de Medidas Simplificadas (RMS)</strong> reúne las obligaciones de prevención de riesgos LA/FT/FPADM previstas en el <strong>artículo 5.6.15 de la Circular Única de Infraestructura y Transporte</strong>. Fue creado por la <strong>Resolución 4607 de 2026</strong> para ajustar las exigencias al tamaño y la capacidad económica de las empresas.</p>
+      <h3>¿A quién aplica?</h3>
+      <p>A los vigilados de la Supertransporte, incluidos los operadores portuarios, cuyos <strong>ingresos totales al 31 de diciembre del año anterior</strong> sean <strong>inferiores a 142.206,50 UVB</strong>.</p>
+      <div class="callout"><svg class="i"><use href="#info"/></svg><div>Simplificado <strong>no significa exento</strong>: el RMS exige menos que el SARLAFT completo, pero tiene obligaciones concretas que la Supertransporte supervisa.</div></div>
+      <h3>Cambio de régimen</h3>
+      <p>Si al medir los ingresos la empresa cambia de grupo, tiene <strong>seis meses</strong> para pasar al SARLAFT completo, o <strong>tres meses</strong> para pasar al RMS.</p>`},
+    {titulo:'Contenido del RMS y responsable', video:'', html:`
+      <h3>¿Quién responde?</h3>
+      <p>En el RMS <strong>no se exige Oficial de Cumplimiento</strong>. El responsable es el <strong>representante legal</strong>, quien registra su rol ante la UIAF en SIREL.</p>
+      <h3>¿Qué debe tener la empresa?</h3>
+      <ul>
+        <li><strong>Política de prevención</strong> de riesgos LA/FT/FPADM.</li>
+        <li><strong>Manual de procedimientos.</strong></li>
+        <li><strong>Debida diligencia</strong> sobre clientes, proveedores, empleados y demás contrapartes, incluida la consulta en listas vinculantes.</li>
+        <li><strong>Capacitación</strong> a empleados y asociados, al menos una vez al año, para crear una cultura de prevención.</li>
+        <li><strong>Registros</strong> que dejen evidencia de lo que se hace.</li>
+        <li>Realización del <strong>curso virtual de la UIAF</strong>.</li>
+        <li><strong>Reporte de operaciones sospechosas</strong> a la UIAF.</li>
+        <li><strong>Mejora continua</strong> del régimen.</li>
+      </ul>
+      <div class="callout alert"><svg class="i"><use href="#alert"/></svg><div>Aunque la empresa sea pequeña, un operador portuario o de carga puede ser usado para mover mercancía o dinero ilícito. La debida diligencia es la principal defensa.</div></div>`},
+    {titulo:'Reportes y supervisión del RMS', video:'', html:`
+      <h3>Reportes a la UIAF</h3>
+      <ul>
+        <li><strong>ROS:</strong> de inmediato, por SIREL, cuando una operación se considere sospechosa.</li>
+        <li><strong>Ausencia de operaciones sospechosas:</strong> se informa cada trimestre, dentro de los 10 días calendario siguientes al cierre.</li>
+      </ul>
+      <h3>Reporte a la Supertransporte</h3>
+      <p>La política de supervisión está en la <strong>Circular Externa 20265330000054 de 2026</strong>. El primer reporte en el <strong>Módulo de Supervisión SARLAFT-RMS de VIGIA 2</strong> se presenta a más tardar el <strong>10 de abril de 2027</strong>, según la Circular Externa 20265330000164 de 2026.</p>
+      <p>La empresa debe <strong>conservar los soportes</strong> y entregarlos cuando la Superintendencia los pida.</p>
+      <h3>Consecuencias</h3>
+      <p>El incumplimiento puede ser sancionado por la Supertransporte con base en el artículo 46 de la Ley 336 de 1996.</p>`}
+  ],
+  evaluacion:[
+    {p:'¿A qué empresas vigiladas por la Supertransporte aplica el RMS?', o:['A las que tienen ingresos totales inferiores a 142.206,50 UVB','A todas, sin excepción','Solo a las empresas extranjeras','A las que tienen más de 500 empleados'], c:0, e:'El RMS aplica a los vigilados con ingresos totales inferiores a 142.206,50 UVB al 31 de diciembre del año anterior.'},
+    {p:'En el RMS, ¿quién es el responsable de cumplimiento?', o:['El representante legal','Un Oficial de Cumplimiento certificado','El revisor fiscal','La UIAF'], c:0, e:'En el RMS no se exige Oficial de Cumplimiento; el responsable es el representante legal.'},
+    {p:'¿Con qué frecuencia mínima se debe capacitar a empleados y asociados en el RMS?', o:['Una vez al año','Cada cinco años','Nunca','Solo al contratar'], c:0, e:'La capacitación debe hacerse al menos una vez al año.'},
+    {p:'¿Estar en el RMS significa que la empresa no tiene obligaciones?', o:['Sí, queda exenta','No, tiene obligaciones concretas que la Supertransporte supervisa','Solo debe pagar una multa','Solo debe informar a la DIAN'], c:1, e:'El RMS exige menos que el SARLAFT completo, pero tiene obligaciones concretas.'},
+    {p:'¿En qué artículo de la Circular Única de Infraestructura y Transporte está el RMS?', o:['Artículo 5.6.15','Artículo 1 del Código Penal','Artículo 34-7 de la Ley 1474','Artículo 5.10.1'], c:0, e:'El RMS está previsto en el artículo 5.6.15 de la Circular Única.'},
+    {p:'¿Cuál de estos es un elemento del RMS?', o:['Debida diligencia sobre las contrapartes','Plan de mercadeo','Certificado de calidad ISO 9001','Póliza de vehículos'], c:0, e:'La debida diligencia sobre las contrapartes es uno de los elementos centrales del RMS.'}
+  ]
+},
+{
+  id:'ptee-st', grupo:'transporte', titulo:'PTEE · Supertransporte', tag:'Sector transporte y portuario', icono:'scale',
+  color:'linear-gradient(135deg,#123a6b,#0B6E8C)', duracion:'50 min',
+  resumen:'El Programa de Transparencia y Ética Empresarial que exige la Supertransporte: obligados, riesgos de corrupción y soborno en puertos y transporte, elementos y conducta esperada.',
+  modulos:[
+    {titulo:'Marco normativo y obligados', video:'FdJN6lc94Rk', html:`
+      <p>La <strong>Ley 2195 de 2022</strong> (artículo 9, que adicionó el artículo 34-7 a la Ley 1474 de 2011) ordena a las superintendencias definir los Programas de Transparencia y Ética Empresarial (PTEE) de los sectores que vigilan.</p>
+      <p>La Supertransporte lo hizo al adicionar el <strong>Capítulo 10 del Título V de la Circular Única de Infraestructura y Transporte</strong> (Resolución 14673 de 2025), modificado por la <strong>Resolución 7038 de 2026</strong>, que amplió el periodo de transición y permitió a las <strong>microempresas</strong> designar un <strong>responsable de cumplimiento</strong> en lugar de un Oficial de Cumplimiento.</p>
+      <h3>¿Quiénes están obligados?</h3>
+      <p>Las personas jurídicas vigiladas por la Supertransporte que desarrollan una actividad empresarial: empresas de transporte en todas sus modalidades, <strong>puertos y operadores portuarios</strong>, concesiones, infraestructura y servicios conexos, incluidas sociedades comerciales y ESAL vigiladas.</p>
+      <div class="callout alert"><svg class="i"><use href="#alert"/></svg><div>El PTEE es <strong>independiente del SARLAFT</strong>: el SARLAFT previene el LA/FT/FPADM; el PTEE previene la corrupción y el soborno transnacional. Una misma empresa normalmente debe tener ambos.</div></div>`},
+    {titulo:'Corrupción y soborno en puertos y transporte', video:'zZDhWFCDlJE', html:`
+      <h3>Conceptos</h3>
+      <ul>
+        <li><strong>Corrupción:</strong> conductas para obtener un beneficio indebido, por ejemplo pagos o favores a servidores públicos o a particulares.</li>
+        <li><strong>Soborno transnacional:</strong> dar, ofrecer o prometer a un servidor público extranjero dinero o cualquier beneficio a cambio de un acto relacionado con un negocio internacional (Ley 1778 de 2016).</li>
+      </ul>
+      <h3>Dónde aparece el riesgo en el sector</h3>
+      <ul>
+        <li>Pagos para <strong>agilizar inspecciones</strong>, liberaciones de carga o trámites ante autoridades portuarias, aduaneras o de control.</li>
+        <li>Contratos y concesiones con <strong>entidades públicas</strong>.</li>
+        <li>Relaciones con <strong>navieras, agentes y autoridades extranjeras</strong> en operaciones de comercio exterior.</li>
+        <li><strong>Intermediarios</strong> (agencias, tramitadores, contratistas) que actúan en nombre de la empresa.</li>
+        <li>Regalos, viajes o atenciones a funcionarios.</li>
+      </ul>
+      <div class="callout alert"><svg class="i"><use href="#alert"/></svg><div>Un "pago para agilizar" un trámite <strong>también es corrupción</strong>, aunque el monto sea pequeño o sea una costumbre.</div></div>
+      <h3>Matriz de riesgos C/ST</h3>
+      <p>La empresa debe identificar, evaluar y controlar sus riesgos de corrupción y soborno transnacional según sus operaciones, contrapartes, países y relaciones con el Estado.</p>`},
+    {titulo:'Elementos del PTEE', video:'rae7qrkc43U', html:`
+      <ul>
+        <li><strong>Políticas de cumplimiento</strong> y de <strong>no tolerancia a la corrupción</strong>.</li>
+        <li><strong>Identificación y gestión</strong> de los riesgos de corrupción y soborno transnacional.</li>
+        <li><strong>Manual de procedimientos.</strong></li>
+        <li><strong>Código de ética y buen gobierno</strong>, que incluye los canales para denunciar conductas antiéticas y la <strong>obligatoriedad de asistir</strong> a las capacitaciones del programa.</li>
+        <li><strong>Debida diligencia</strong> estándar e intensificada sobre contrapartes e intermediarios.</li>
+        <li><strong>Canales de denuncia</strong> y protección al denunciante.</li>
+        <li><strong>Divulgación, capacitación y auditoría.</strong></li>
+      </ul>
+      <h3>Roles</h3>
+      <ul>
+        <li><strong>Junta directiva o máximo órgano social:</strong> aprueba el PTEE, el manual y el código de ética, y designa al Oficial de Cumplimiento.</li>
+        <li><strong>Oficial de Cumplimiento</strong> (o responsable de cumplimiento en microempresas): lidera, evalúa y actualiza el programa.</li>
+        <li><strong>Representante legal:</strong> certifica el cumplimiento y respalda la gestión.</li>
+        <li><strong>Revisoría fiscal y auditoría interna:</strong> supervisan la efectividad e informan las fallas.</li>
+        <li><strong>Todos los colaboradores:</strong> cumplen el código y reportan.</li>
+      </ul>`},
+    {titulo:'Conducta esperada y consecuencias', video:'', html:`
+      <h3>¿Qué hacer si…?</h3>
+      <ul>
+        <li><strong>Le piden o le ofrecen un pago indebido:</strong> recháchelo de forma clara y repórtelo por el canal de denuncias o al Oficial de Cumplimiento.</li>
+        <li><strong>Un cliente o proveedor le ofrece un regalo:</strong> aplique la política de regalos y atenciones; si tiene dudas, consulte antes de aceptar.</li>
+        <li><strong>Tiene un conflicto de interés</strong> (por ejemplo, contratar a un familiar como proveedor): declárelo y apártese de la decisión.</li>
+        <li><strong>Conoce una posible conducta corrupta:</strong> denúnciela por los canales establecidos. El denunciante de buena fe está protegido.</li>
+      </ul>
+      <h3>Consecuencias para la empresa</h3>
+      <ul>
+        <li>Sanciones administrativas de la Supertransporte con base en el artículo 46 de la Ley 336 de 1996.</li>
+        <li>Bajo la Ley 2195 de 2022, las personas jurídicas pueden ser sancionadas por actos de corrupción, incluida la <strong>inhabilidad para contratar con el Estado</strong>.</li>
+        <li>Daño reputacional frente a clientes, navieras, bancos y autoridades.</li>
+      </ul>
+      <div class="callout"><svg class="i"><use href="#info"/></svg><div>Para los colaboradores, incumplir el código de ética puede tener consecuencias disciplinarias, además de las penales cuando hay delito.</div></div>`}
+  ],
+  evaluacion:[
+    {p:'¿Qué ley ordena a las superintendencias definir los PTEE de sus sectores?', o:['Ley 2195 de 2022','Ley 100 de 1993','Ley 1581 de 2012','Ley 769 de 2002'], c:0, e:'El artículo 9 de la Ley 2195 de 2022 adicionó el artículo 34-7 a la Ley 1474 de 2011 sobre los PTEE.'},
+    {p:'¿Dónde está regulado el PTEE de la Supertransporte?', o:['Capítulo 10 del Título V de la Circular Única de Infraestructura y Transporte','Capítulo X de la Circular Básica Jurídica de la Supersociedades','Código Penal','Estatuto Tributario'], c:0, e:'La Supertransporte adicionó el Capítulo 10 del Título V de su Circular Única para regular el PTEE.'},
+    {p:'¿El PTEE reemplaza al SARLAFT?', o:['Sí, son lo mismo','No, son independientes: uno previene la corrupción y el otro el LA/FT/FPADM','Solo en empresas pequeñas','Solo en puertos'], c:1, e:'El PTEE y el SARLAFT son sistemas distintos y una misma empresa normalmente debe tener ambos.'},
+    {p:'Un funcionario le pide un pago para agilizar la liberación de una carga. ¿Qué debe hacer?', o:['Pagar si el monto es pequeño','Rechazarlo y reportarlo por el canal de denuncias o al Oficial de Cumplimiento','Pagar y no decir nada','Pedirle a un tramitador que pague'], c:1, e:'Los pagos para agilizar trámites son corrupción; deben rechazarse y reportarse. Usar un intermediario no lo hace legal.'},
+    {p:'Según la Resolución 7038 de 2026, ¿qué pueden hacer las microempresas?', o:['Designar un responsable de cumplimiento en lugar de un Oficial de Cumplimiento','No implementar el PTEE','Reportar a la DIAN','Contratar a un auditor externo obligatorio'], c:0, e:'La Resolución 7038 de 2026 permite a las microempresas designar un responsable de cumplimiento del PTEE.'},
+    {p:'¿Qué debe incluir el código de ética y buen gobierno del PTEE de la Supertransporte?', o:['Los canales para denunciar conductas antiéticas y la obligación de asistir a las capacitaciones','La lista de precios','El horario de trabajo','Las metas de ventas'], c:0, e:'El código debe incluir los canales de denuncia y la obligatoriedad de asistir a los espacios de capacitación.'},
+    {p:'Usted quiere contratar como proveedor la empresa de un familiar. ¿Qué debe hacer?', o:['Contratarla sin decir nada','Declarar el conflicto de interés y apartarse de la decisión','Pedirle un descuento','Ocultar el parentesco'], c:1, e:'Los conflictos de interés deben declararse y la persona debe apartarse de la decisión.'},
+    {p:'¿Cuál puede ser una consecuencia para una empresa involucrada en actos de corrupción según la Ley 2195 de 2022?', o:['Inhabilidad para contratar con el Estado','Una reducción de impuestos','Un premio de transparencia','Ninguna'], c:0, e:'La Ley 2195 de 2022 prevé sanciones a personas jurídicas, como la inhabilidad para contratar con el Estado.'}
+  ]
+},
+{
+  id:'fundamentos', grupo:'base', titulo:'Fundamentos de LA/FT/FPADM', tag:'Curso base', icono:'globe',
   color:'linear-gradient(135deg,#0f2747,#1E4FD8)', duracion:'45 min',
   resumen:'Qué es el lavado de activos, la financiación del terrorismo y el financiamiento de la proliferación de armas, y por qué toda empresa debe prevenirlos.',
   modulos:[
@@ -407,7 +626,7 @@ const CURSOS = [
   ]
 },
 {
-  id:'sarlaft', titulo:'SARLAFT', tag:'Sector financiero y vigilados', icono:'bank',
+  id:'sarlaft', grupo:'otros', titulo:'SARLAFT 4.0 · Superfinanciera', tag:'Sector financiero', icono:'bank',
   color:'linear-gradient(135deg,#08172d,#1a3f7a)', duracion:'50 min',
   resumen:'Sistema de Administración del Riesgo de LA/FT: etapas, elementos, conocimiento del cliente y reportes a la UIAF.',
   modulos:[
@@ -463,7 +682,7 @@ const CURSOS = [
   ]
 },
 {
-  id:'sagrilaft', titulo:'SAGRILAFT', tag:'Supersociedades · Capítulo X', icono:'building',
+  id:'sagrilaft', grupo:'otros', titulo:'SAGRILAFT · Supersociedades', tag:'Supersociedades · Capítulo X', icono:'building',
   color:'linear-gradient(135deg,#0d3b5e,#22C59A)', duracion:'55 min',
   resumen:'Sistema de Autocontrol y Gestión del Riesgo Integral LA/FT/FPADM para empresas vigiladas por la Superintendencia de Sociedades.',
   modulos:[
@@ -524,7 +743,7 @@ const CURSOS = [
   ]
 },
 {
-  id:'rmm', titulo:'Régimen de Medidas Mínimas', tag:'Supersociedades · Capítulo X', icono:'clip',
+  id:'rmm', grupo:'otros', titulo:'Régimen de Medidas Mínimas · Supersociedades', tag:'Supersociedades · Capítulo X', icono:'clip',
   color:'linear-gradient(135deg,#123a6b,#3B6BF0)', duracion:'35 min',
   resumen:'Las obligaciones puntuales de prevención LA/FT/FPADM para las empresas que no deben implementar un SAGRILAFT completo.',
   modulos:[
@@ -565,7 +784,7 @@ const CURSOS = [
   ]
 },
 {
-  id:'ptee', titulo:'Programa de Transparencia y Ética Empresarial (PTEE)', tag:'Anticorrupción · Capítulo XIII', icono:'scale',
+  id:'ptee', grupo:'otros', titulo:'PTEE · Supersociedades', tag:'Anticorrupción · Capítulo XIII', icono:'scale',
   color:'linear-gradient(135deg,#08172d,#0E8F6C)', duracion:'50 min',
   resumen:'Prevención del soborno transnacional y la corrupción: marco legal, elementos del programa y consecuencias.',
   modulos:[
@@ -670,7 +889,7 @@ function cerrarModal(){ $('#loginModal').classList.remove('open'); pendiente = n
 const app = $('#app');
 
 function vistaInicio(){
-  const tarjetas = CURSOS.map(c => {
+  const tarjeta = c => {
     const a = avance(c), p = progreso[c.id];
     return `<article class="course">
       <div class="course-top" style="background:${c.color}">
@@ -686,14 +905,14 @@ function vistaInicio(){
         <a class="btn ${p && p.aprobado ? 'btn-ghost' : 'btn-primary'}" href="#curso-${c.id}">${a===0 ? 'Empezar curso' : (p && p.aprobado ? 'Ver curso y certificado' : 'Continuar')}<svg class="i"><use href="#arrowR"/></svg></a>
       </div>
     </article>`;
-  }).join('');
+  };
 
   app.innerHTML = `
   <section class="hero">
     <div class="wrap">
       <div>
         <h1>Aprenda a cumplir. <em class="s">Y a proteger</em> su empresa.</h1>
-        <p class="lead">Cursos cortos sobre SARLAFT, SAGRILAFT, Régimen de Medidas Mínimas, PTEE y prevención de LA/FT/FPADM. Estudie a su ritmo, presente la evaluación y descargue su certificado.</p>
+        <p class="lead">Cursos sobre SARLAFT, Régimen de Medidas Simplificadas y PTEE para el sector transporte y portuario vigilado por la Supertransporte, y sobre la prevención de LA/FT/FPADM. Estudie a su ritmo, presente la evaluación y descargue su certificado.</p>
         <div class="hero-ctas">
           <a class="btn btn-mint" href="#cursos">Ver cursos<svg class="i"><use href="#arrowR"/></svg></a>
           ${usuario ? `<a class="btn btn-outline-light" href="#mis-cursos">Mis cursos</a>` : `<button class="btn btn-outline-light" type="button" data-entrar>Ingresar</button>`}
@@ -731,9 +950,9 @@ function vistaInicio(){
   <section class="band" id="cursos">
     <div class="wrap">
       <div class="sec-head">
-        <div><span class="kicker">Catálogo</span><h2>Cursos <em class="s">disponibles</em></h2><p>Empiece por Fundamentos si es nuevo en el tema. Cada curso termina con una evaluación.</p></div>
+        <div><span class="kicker">Catálogo</span><h2>Cursos <em class="s">disponibles</em></h2><p>Cada curso termina con una evaluación y un certificado.</p></div>
       </div>
-      <div class="grid-courses">${tarjetas}</div>
+      ${GRUPOS.map(g => `<div class="grupo"><h3 class="grupo-t">${g.t}</h3><p class="grupo-d">${g.d}</p><div class="grid-courses">${CURSOS.filter(c => c.grupo===g.id).map(tarjeta).join('')}</div></div>`).join('')}
     </div>
   </section>
 
