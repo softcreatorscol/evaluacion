@@ -296,7 +296,7 @@ select{appearance:auto;min-height:48px}
 <div class="modal" id="loginModal" role="dialog" aria-modal="true" aria-labelledby="loginTitle">
   <form class="modal-box" id="loginForm" novalidate>
     <h2 id="loginTitle">Ingrese a la Academia</h2>
-    <p>Ingrese sus datos tal como quiere que aparezcan en sus certificados.</p>
+    <p>Ingrese sus datos tal como quiere que aparezcan en sus certificados, y el código de activación que le entregó Cumplimiento &amp; Consultoría.</p>
     <label for="inNombre">Nombre completo</label>
     <input type="text" id="inNombre" autocomplete="name" placeholder="Ej: María Fernanda Gómez" maxlength="70">
     <label for="inCedula">Número de cédula</label>
@@ -322,6 +322,8 @@ select{appearance:auto;min-height:48px}
       <option>REGICAR S.A.S.</option>
       <option>TRADESHIPPING COLOMBIA S.A.S.</option>
     </select>
+    <label for="inCodigo">Código de activación</label>
+    <input type="text" id="inCodigo" autocomplete="off" inputmode="numeric" placeholder="Lo entrega Cumplimiento &amp; Consultoría" maxlength="20">
     <div class="err" id="loginErr" aria-live="polite"></div>
     <div class="modal-actions">
       <button type="button" class="btn btn-ghost" id="loginCancel">Cancelar</button>
@@ -342,6 +344,7 @@ select{appearance:auto;min-height:48px}
    - Puntaje mínimo para aprobar: NOTA_MINIMA (en porcentaje).
    ===================================================================== */
 const NOTA_MINIMA = 80;
+const CODIGO_ACTIVACION = '2027'; // Código que deben escribir los usuarios para ingresar. Cámbielo aquí.
 const GRUPOS = [
   {id:'transporte', t:'Sector transporte y portuario · Supertransporte', d:'Para empresas de transporte y operadores portuarios vigilados por la Superintendencia de Transporte.'},
   {id:'base', t:'Curso base', d:'Recomendado para empezar si es nuevo en el tema.'},
@@ -355,7 +358,7 @@ const CURSOS = [
   color:'linear-gradient(135deg,#08172d,#0B6E8C)', duracion:'60 min',
   resumen:'El SARLAFT que exige la Superintendencia de Transporte: quién está obligado, elementos, Oficial de Cumplimiento, riesgos de la operación portuaria y de carga, y reportes.',
   modulos:[
-    {titulo:'Marco normativo y sujetos obligados', video:'smOw8-b0BKE', html:`
+    {titulo:'Marco normativo y sujetos obligados', video:'mrOqtVEzmHE', html:`
       <p>La Superintendencia de Transporte regula el <strong>SARLAFT</strong> (Sistema de Administración de Riesgos de LA/FT/FPADM) en el <strong>Título V, Capítulo 6 de la Circular Única de Infraestructura y Transporte</strong>.</p>
       <h3>Normas clave</h3>
       <ul>
@@ -373,7 +376,7 @@ const CURSOS = [
         <li><strong>Menos de 142.206,50 UVB:</strong> Régimen de Medidas Simplificadas (tiene su propio curso).</li>
       </ul>
       <div class="callout alert"><svg class="i"><use href="#alert"/></svg><div>La implementación es obligatoria desde el <strong>6 de mayo de 2026</strong> para quienes ya estaban habilitados o registrados. Los nuevos vigilados tienen seis meses desde su habilitación o registro.</div></div>`},
-    {titulo:'Elementos del SARLAFT y Oficial de Cumplimiento', video:'HOdjU3BVVTA', html:`
+    {titulo:'Elementos del SARLAFT y Oficial de Cumplimiento', video:'qRy8WXXu4wM', html:`
       <h3>Elementos del SARLAFT completo</h3>
       <ul>
         <li><strong>Política</strong> de administración del riesgo LA/FT/FPADM.</li>
@@ -415,7 +418,7 @@ const CURSOS = [
         <li>Carga cuyo valor declarado no corresponde con su peso, tipo o mercado.</li>
       </ul>
       <div class="callout alert"><svg class="i"><use href="#alert"/></svg><div>Si identifica una operación inusual: <strong>no la ignore, no investigue por su cuenta ni confronte a nadie</strong>. Infórmela al Oficial de Cumplimiento por los canales establecidos y mantenga la confidencialidad.</div></div>`},
-    {titulo:'Reportes y supervisión', video:'rae7qrkc43U', html:`
+    {titulo:'Reportes y supervisión', video:'cF501eYBDLg', html:`
       <h3>Reportes a la UIAF</h3>
       <ul>
         <li><strong>Reporte de Operaciones Sospechosas (ROS):</strong> se envía <strong>de inmediato</strong> a la UIAF por SIREL. No requiere certeza de que hubo un delito.</li>
@@ -499,7 +502,7 @@ const CURSOS = [
       <h3>¿Quiénes están obligados?</h3>
       <p>Las personas jurídicas vigiladas por la Supertransporte que desarrollan una actividad empresarial: empresas de transporte en todas sus modalidades, <strong>puertos y operadores portuarios</strong>, concesiones, infraestructura y servicios conexos, incluidas sociedades comerciales y ESAL vigiladas.</p>
       <div class="callout alert"><svg class="i"><use href="#alert"/></svg><div>El PTEE es <strong>independiente del SARLAFT</strong>: el SARLAFT previene el LA/FT/FPADM; el PTEE previene la corrupción y el soborno transnacional. Una misma empresa normalmente debe tener ambos.</div></div>`},
-    {titulo:'Corrupción y soborno en puertos y transporte', video:'zZDhWFCDlJE', html:`
+    {titulo:'Corrupción y soborno en puertos y transporte', video:'O5c2mAB3X-s', html:`
       <h3>Conceptos</h3>
       <ul>
         <li><strong>Corrupción:</strong> conductas para obtener un beneficio indebido, por ejemplo pagos o favores a servidores públicos o a particulares.</li>
@@ -516,7 +519,7 @@ const CURSOS = [
       <div class="callout alert"><svg class="i"><use href="#alert"/></svg><div>Un "pago para agilizar" un trámite <strong>también es corrupción</strong>, aunque el monto sea pequeño o sea una costumbre.</div></div>
       <h3>Matriz de riesgos C/ST</h3>
       <p>La empresa debe identificar, evaluar y controlar sus riesgos de corrupción y soborno transnacional según sus operaciones, contrapartes, países y relaciones con el Estado.</p>`},
-    {titulo:'Elementos del PTEE', video:'rae7qrkc43U', html:`
+    {titulo:'Elementos del PTEE', video:'5IzCdRD9avI', html:`
       <ul>
         <li><strong>Políticas de cumplimiento</strong> y de <strong>no tolerancia a la corrupción</strong>.</li>
         <li><strong>Identificación y gestión</strong> de los riesgos de corrupción y soborno transnacional.</li>
@@ -630,7 +633,7 @@ const CURSOS = [
   color:'linear-gradient(135deg,#08172d,#1a3f7a)', duracion:'50 min',
   resumen:'Sistema de Administración del Riesgo de LA/FT: etapas, elementos, conocimiento del cliente y reportes a la UIAF.',
   modulos:[
-    {titulo:'El SARLAFT y quién lo aplica', video:'cT5TU1lrJZc', html:`
+    {titulo:'El SARLAFT y quién lo aplica', video:'SrhisZ8phVM', html:`
       <p>El <strong>SARLAFT</strong> (Sistema de Administración del Riesgo de Lavado de Activos y de la Financiación del Terrorismo) es el sistema que deben implementar las entidades vigiladas por la <strong>Superintendencia Financiera de Colombia</strong>, regulado en su Circular Básica Jurídica. Otras superintendencias, como la de Economía Solidaria, exigen sistemas SARLAFT a sus vigiladas con reglas propias.</p>
       <p>El sistema tiene dos fases:</p>
       <ul>
@@ -638,7 +641,7 @@ const CURSOS = [
         <li><strong>Control:</strong> detectar y reportar las operaciones que se intenten realizar o se hayan realizado para dar apariencia de legalidad a recursos ilícitos.</li>
       </ul>
       <div class="callout"><svg class="i"><use href="#info"/></svg><div>Con la actualización conocida como <strong>SARLAFT 4.0</strong> se reforzó el enfoque basado en riesgo, el conocimiento de terceros (no solo clientes) y la incorporación del FPADM.</div></div>`},
-    {titulo:'Etapas del SARLAFT', video:'9SXTyCjgiBU', html:`
+    {titulo:'Etapas del SARLAFT', video:'L9OEVjtXOkg', html:`
       <p>El SARLAFT funciona como un ciclo de gestión del riesgo con cuatro etapas:</p>
       <ol>
         <li><strong>Identificación:</strong> reconocer los riesgos de LA/FT a los que está expuesta la entidad, por cada factor de riesgo (clientes, productos, canales y jurisdicciones), incluso antes de lanzar un producto nuevo.</li>
@@ -647,7 +650,7 @@ const CURSOS = [
         <li><strong>Monitoreo:</strong> hacer seguimiento permanente al perfil de riesgo y a la eficacia de los controles, y detectar operaciones inusuales.</li>
       </ol>
       <div class="callout alert"><svg class="i"><use href="#alert"/></svg><div>Riesgo inherente = antes de controles. Riesgo residual = después de controles.</div></div>`},
-    {titulo:'Elementos del SARLAFT', video:'v0biGSMjVM0', html:`
+    {titulo:'Elementos del SARLAFT', video:'9SXTyCjgiBU', html:`
       <p>Los elementos son las herramientas con las que el sistema funciona en el día a día:</p>
       <ul>
         <li><strong>Políticas:</strong> lineamientos generales aprobados por la junta directiva.</li>
@@ -658,7 +661,7 @@ const CURSOS = [
         <li><strong>Infraestructura tecnológica:</strong> herramientas para consolidar información y monitorear operaciones.</li>
         <li><strong>Divulgación y capacitación:</strong> formación periódica a empleados y reportes internos y externos.</li>
       </ul>`},
-    {titulo:'Conocimiento del cliente y reportes', video:'uJb1GDM8YqQ', html:`
+    {titulo:'Conocimiento del cliente y reportes', video:'z8ZRKvCWmMI', html:`
       <h3>Conocimiento del cliente</h3>
       <p>Antes de vincular a un cliente, la entidad debe identificarlo, verificar su información, conocer su actividad económica, el origen de sus recursos y su <strong>beneficiario final</strong>. La información debe actualizarse con una frecuencia que depende del nivel de riesgo.</p>
       <p>Las <strong>Personas Expuestas Políticamente (PEP)</strong> requieren una debida diligencia intensificada.</p>
@@ -686,7 +689,7 @@ const CURSOS = [
   color:'linear-gradient(135deg,#0d3b5e,#22C59A)', duracion:'55 min',
   resumen:'Sistema de Autocontrol y Gestión del Riesgo Integral LA/FT/FPADM para empresas vigiladas por la Superintendencia de Sociedades.',
   modulos:[
-    {titulo:'Introducción al SAGRILAFT', video:'LU7rLUJ1UJ0', html:`
+    {titulo:'Introducción al SAGRILAFT', video:'bWixL-camfk', html:`
       <p>El <strong>SAGRILAFT</strong> (Sistema de Autocontrol y Gestión del Riesgo Integral de LA/FT/FPADM) está regulado en el <strong>Capítulo X de la Circular Básica Jurídica de la Superintendencia de Sociedades</strong>.</p>
       <p>Hace parte del Régimen de Autocontrol y Gestión del Riesgo Integral, que tiene dos modalidades:</p>
       <ul>
@@ -763,7 +766,7 @@ const CURSOS = [
       <h3>Medidas simplificadas e intensificadas</h3>
       <p>Cuando el riesgo es <strong>menor</strong>, pueden aplicarse <strong>medidas simplificadas</strong> de debida diligencia, por ejemplo con menos documentos o actualizaciones menos frecuentes. Cuando el riesgo es <strong>mayor</strong>, deben aplicarse medidas intensificadas.</p>
       <div class="callout alert"><svg class="i"><use href="#alert"/></svg><div>Simplificar no significa omitir. Incluso con medidas simplificadas hay que identificar a la contraparte y consultar las listas vinculantes.</div></div>`},
-    {titulo:'Aprobación, reportes y evidencia', video:'DtFAgRe39zw', html:`
+    {titulo:'Aprobación, reportes y evidencia', video:'', html:`
       <h3>Aprobación</h3>
       <p>El Régimen de Medidas Mínimas debe quedar aprobado por el <strong>máximo órgano social</strong>, con un <strong>acta</strong> que lo soporte.</p>
       <h3>Reportes</h3>
@@ -788,7 +791,7 @@ const CURSOS = [
   color:'linear-gradient(135deg,#08172d,#0E8F6C)', duracion:'50 min',
   resumen:'Prevención del soborno transnacional y la corrupción: marco legal, elementos del programa y consecuencias.',
   modulos:[
-    {titulo:'Introducción al PTEE', video:'KMvvAWlFIE4', html:`
+    {titulo:'Introducción al PTEE', video:'iTABKo2oLzs', html:`
       <p>El <strong>Programa de Transparencia y Ética Empresarial (PTEE)</strong> es el conjunto de políticas, procedimientos y controles que una empresa adopta para <strong>prevenir el soborno transnacional y otras prácticas corruptas</strong>.</p>
       <h3>Marco normativo</h3>
       <ul>
@@ -960,7 +963,7 @@ function vistaInicio(){
     <div class="wrap">
       <div class="sec-head"><div><span class="kicker">Cómo funciona</span><h2>Cuatro pasos, <em class="s">a su ritmo</em></h2></div></div>
       <div class="steps">
-        <div class="step"><div class="n">1</div><h3>Ingrese sus datos</h3><p>Nombre, cédula y empresa. Así aparecerán en su certificado.</p></div>
+        <div class="step"><div class="n">1</div><h3>Ingrese sus datos</h3><p>Nombre, cédula, empresa y su código de activación.</p></div>
         <div class="step"><div class="n">2</div><h3>Estudie los módulos</h3><p>Videos y lecturas cortas, con ejemplos prácticos.</p></div>
         <div class="step"><div class="n">3</div><h3>Presente la evaluación</h3><p>Necesita ${NOTA_MINIMA}% para aprobar. Puede repetirla cuantas veces quiera.</p></div>
         <div class="step"><div class="n">4</div><h3>Descargue su certificado</h3><p>Con código único de verificación.</p></div>
@@ -1259,6 +1262,7 @@ $('#loginForm').onsubmit = e => {
   if(nombre.length < 5 || nombre.split(' ').length < 2){ $('#loginErr').textContent = 'Escriba su nombre y apellido.'; return; }
   if(cedula.length < 5 || cedula.length > 11){ $('#loginErr').textContent = 'Escriba un número de cédula válido, solo números.'; return; }
   if(!empresa){ $('#loginErr').textContent = 'Seleccione su empresa.'; return; }
+  if($('#inCodigo').value.trim() !== CODIGO_ACTIVACION){ $('#loginErr').textContent = 'El código de activación no es válido. Solicítelo a Cumplimiento & Consultoría.'; return; }
   usuario = {nombre, cedula, empresa};
   store.set('cyc_usuario', usuario);
   progreso = store.get(keyProg(), {});
